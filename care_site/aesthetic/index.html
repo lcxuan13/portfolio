@@ -519,7 +519,8 @@
                 padding-top: 64px;
             }
             .movie_yt {
-                padding: 0;
+                justify-content: flex-start;
+                padding: 32px 0 0;
             }
             .movie_yt h2 {
                 font-family: "Noto Serif TC", "PMingLiU", serif;
@@ -575,7 +576,19 @@
                 line-height: 1.8;
                 border-top-color: rgba(255, 255, 255, 0.25);
             }
+            /* 日期和時間、看診類型和人數各排一列，整張表單一個畫面看得完 */
+            .form-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0 14px;
+            }
+            form select, form input, form input[type="date"] {
+                height: 48px;
+                margin-bottom: 20px;
+            }
+            /* 先留兩行位置，提示字出現時表單和右邊的圖才不會跟著移動 */
             .form-message {
+                min-height: 3.2em;
                 margin-top: 15px;
                 color: #8c4f5d;
                 line-height: 1.6;
@@ -584,6 +597,13 @@
                 width: 100%;
             }
             @media (max-width: 1023px) {
+                .content_container {
+                    flex-direction: column;
+                }
+                .movie_yt {
+                    min-height: 0;
+                    padding: 0;
+                }
                 .flip-back {
                     padding: 8px;
                 }
@@ -630,6 +650,7 @@
                 }
                 .movie_yt {
                     min-height: 0;
+                    padding: 0;
                 }
                 .text, .hot-text {
                     font-size: 1.5rem;
@@ -706,54 +727,70 @@
         <div class="content_container">
             <form name="booking" id="booking">
                 <div class="text">立即預約</div>
-                <label for="branch">院區：</label>
-                <select name="branch" id="branch">
-                    <option value="1">台北信義院區</option>
-                    <option value="2">台北中山院區</option>
-                    <option value="3">新竹竹北院區</option>
-                    <option value="4">台中西屯院區</option>
-                </select><br>
-                <label for="treatment">療程：</label>
-                <select name="treatment" id="treatment">
-                    <option value="1">肉毒桿菌</option>
-                    <option value="2">玻尿酸</option>
-                    <option value="3">膠原增生針</option>
-                    <option value="4">水光針</option>
-                    <option value="5">皮秒雷射</option>
-                    <option value="6">除毛雷射</option>
-                    <option value="7">水飛梭</option>
-                    <option value="8">膚況檢測</option>
-                </select><br>
-                <label for="date">日期：</label>
-                <input name="date" id="date" type="date" required> <br>
-                <label for="time">時間：</label>
-                <select name="time" id="time">
-                    <option value="1">10:00</option>
-                    <option value="2">11:00</option>
-                    <option value="3">13:30</option>
-                    <option value="4">14:30</option>
-                    <option value="5">15:30</option>
-                    <option value="6">16:30</option>
-                    <option value="7">18:00</option>
-                    <option value="8">19:00</option>
-                    <option value="9">20:00</option>
-                </select>
-                <label for="visit">看診類型：</label>
-                <select name="visit" id="visit">
-                    <option value="1">初診諮詢</option>
-                    <option value="2">複診</option>
-                    <option value="3">術後回診</option>
-                    <option value="4">療程課程</option>
-                </select>
-                <label for="people">人數：</label>
-                <select name="people" id="people">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                </select>
-                    <button type="submit">提交</button>
-                    <p class="form-message" role="status"></p>
+                <div>
+                    <label for="branch">院區：</label>
+                    <select name="branch" id="branch">
+                        <option value="1">台北信義院區</option>
+                        <option value="2">台北中山院區</option>
+                        <option value="3">新竹竹北院區</option>
+                        <option value="4">台中西屯院區</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="treatment">療程：</label>
+                    <select name="treatment" id="treatment">
+                        <option value="1">肉毒桿菌</option>
+                        <option value="2">玻尿酸</option>
+                        <option value="3">膠原增生針</option>
+                        <option value="4">水光針</option>
+                        <option value="5">皮秒雷射</option>
+                        <option value="6">除毛雷射</option>
+                        <option value="7">水飛梭</option>
+                        <option value="8">膚況檢測</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="date">日期：</label>
+                        <input name="date" id="date" type="date" required>
+                    </div>
+                    <div>
+                        <label for="time">時間：</label>
+                        <select name="time" id="time">
+                            <option value="1">10:00</option>
+                            <option value="2">11:00</option>
+                            <option value="3">13:30</option>
+                            <option value="4">14:30</option>
+                            <option value="5">15:30</option>
+                            <option value="6">16:30</option>
+                            <option value="7">18:00</option>
+                            <option value="8">19:00</option>
+                            <option value="9">20:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div>
+                        <label for="visit">看診類型：</label>
+                        <select name="visit" id="visit">
+                            <option value="1">初診諮詢</option>
+                            <option value="2">複診</option>
+                            <option value="3">術後回診</option>
+                            <option value="4">療程課程</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="people">人數：</label>
+                        <select name="people" id="people">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit">提交</button>
+                <p class="form-message" role="status"></p>
             </form>
             <div class="movie_yt" id="flow">
                 <div class="text">看診流程介紹</div>
@@ -946,8 +983,8 @@
                 <div class="footer-column">
                     <h4>交通資訊</h4>
                     <ul>
-                        <li>台北市示範區美好路 1 號</li>
-                        <li>電話 (02) 2345-6789</li>
+                        <li>台北市信義區沐光街 86 號</li>
+                        <li>電話 (02) 9473-6158</li>
                         <li>附近有停車場</li>
                     </ul>
                 </div>
@@ -990,7 +1027,7 @@
                 var treatment = form.treatment.options[form.treatment.selectedIndex].text;
                 var time = form.time.options[form.time.selectedIndex].text;
                 message.textContent =
-                    '已選擇 ' + form.date.value + ' ' + time + ' 的「' + treatment + '」。這是示範表單，不會真的送出預約。';
+                    '已選擇 ' + form.date.value + ' ' + time + ' 的「' + treatment + '」（示範，不會送出）';
             });
         </script>
     </body>
