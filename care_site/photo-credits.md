@@ -28,12 +28,13 @@
 | aesthetic/t6 | Kerim Eveyik | https://www.pexels.com/photo/16032298/ |
 | aesthetic/t7 | Anna Shvets | https://www.pexels.com/photo/5069611/ |
 | aesthetic/t8 | Lespa | https://www.pexels.com/photo/5042586/ |
-| wellness/news1 | （未查到） | https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af |
-| wellness/news2 | （未查到） | https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f |
-| wellness/news3 | （未查到） | https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e |
-| wellness/news4 | （未查到） | https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd |
-| wellness/news5 | （未查到） | https://images.unsplash.com/photo-1548839140-29a749e1cf4d |
-| wellness/news6 | （未查到） | https://images.unsplash.com/photo-1555252333-9f8e92e65df9 |
-| wellness/news7 | （未查到） | https://images.unsplash.com/photo-1573497620053-ea5300f94f21 |
+| wellness/cover | Mental Health America (MHA) | https://www.pexels.com/photo/5530726/ |
+| wellness/news1 | cottonbro studio | https://www.pexels.com/photo/6940880/ |
+| wellness/news2 | Anna Shvets | https://www.pexels.com/photo/4587700/ |
+| wellness/news3 | Marx Ilagan | https://www.pexels.com/photo/616384/ |
+| wellness/news4 | RDNE Stock project | https://www.pexels.com/photo/7888730/ |
+| wellness/news5 | cottonbro studio | https://www.pexels.com/photo/7402626/ |
+| wellness/news6 | Ксения | https://www.pexels.com/photo/7781532/ |
+| wellness/news7 | Alena Darmel | https://www.pexels.com/photo/6643726/ |
 
 照片依 Unsplash License 與 Pexels License 使用。照片中的人物與本作品的虛構機構無關，也沒有為其背書。
