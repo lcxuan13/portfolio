@@ -35,7 +35,8 @@
     .works a:hover{border-color:var(--brand);text-decoration:none}
     .works strong{display:block;color:var(--brand)}
     .works span{text-wrap:balance;font-size:14px;color:var(--muted)}
-    .skills{display:grid;gap:14px 10px;grid-template-columns:repeat(2,1fr);margin:20px 0 0}
+    .skills{display:grid;gap:14px 10px;grid-template-columns:repeat(2,1fr);margin:0}
+    .used{font-size:16px;margin:24px 0 10px;padding-left:17px}
     .skills div{padding:0 8px 0 17px}
     .skills dt{font-size:14px;font-weight:700}
     .skills dd{margin:0;word-break:keep-all;font-size:14px;color:var(--muted)}
@@ -103,11 +104,12 @@
         <a href="#google-stock"><strong>Google Stock</strong><span>股票資料分析</span></a>
         <a href="#care-site"><strong>Care Site</strong><span>課堂的 HTML／CSS 實作</span></a>
       </nav>
+      <h2 class="used">作品用到的技術</h2>
       <dl class="skills">
-        <div><dt>網頁</dt><dd>HTML／CSS</dd></div>
-        <div><dt>資料庫</dt><dd>SQL 基礎查詢、資料核對</dd></div>
+        <div><dt>網頁</dt><dd>HTML／CSS、JavaScript、React、TypeScript</dd></div>
+        <div><dt>後端與資料庫</dt><dd>Node.js、Express、Prisma、MySQL</dd></div>
         <div><dt>資料分析</dt><dd>Python（pandas、Matplotlib、Seaborn）</dd></div>
-        <div><dt>測試</dt><dd>系統功能測試、異常紀錄</dd></div>
+        <div><dt>測試</dt><dd>Vitest、Playwright</dd></div>
       </dl>
     </section>
 
@@ -212,7 +214,7 @@
     <section id="about">
       <h2>關於我</h2>
       <div class="card about">
-        <p>有護理師執照，在診所當過一年護理師。臺北商業大學資訊管理學系畢業，在系統整合公司實習過三個月。</p>
+        <p>有護理師執照，在診所當過一年護理師。臺北商業大學資訊管理學系畢業，在系統整合公司實習過三個月，協助 SQL Server 移轉到 MySQL 的資料核對，也測試內部系統。</p>
         <p>想找專案執行、系統導入、資訊助理或資料分析的工作。</p>
       </div>
     </section>
