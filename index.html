@@ -28,55 +28,34 @@
     .links a:hover{color:var(--brand)}
 
     /* Hero */
-    .hero{padding:36px 0 20px}
-    .hero h1{margin:0 0 20px;line-height:1.35;text-wrap:balance}
-    .works{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
-    .works a{display:block;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);color:var(--text)}
-    .works a:hover{border-color:var(--brand);text-decoration:none}
-    .works strong{display:block;color:var(--brand)}
-    .works span{text-wrap:balance;font-size:14px;color:var(--muted)}
-    .skills{display:grid;gap:14px 10px;grid-template-columns:repeat(2,1fr);margin:0}
-    .used{font-size:16px;margin:24px 0 10px;padding-left:17px}
-    .skills div{padding:0 8px 0 17px}
-    .skills dt{font-size:14px;font-weight:700}
-    .skills dd{margin:0;word-break:keep-all;font-size:14px;color:var(--muted)}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-    h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}
-    .muted{color:var(--muted)}
-    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-    .btn{padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:#f3f5f8}
-    .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
-    .btn:hover{filter:brightness(0.97)}
-
-    /* Sections */
-    section{padding:20px 0}
+    h1{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.35;text-wrap:balance}
     h2{margin:0 0 10px;font-size:20px}
-    .grid{display:grid;gap:12px}
-    @media (min-width:720px){.grid{grid-template-columns:repeat(2,1fr)} .works,.skills{grid-template-columns:repeat(4,1fr)}}
+    .hero{padding:52px 0 44px}
+    .muted{color:var(--muted)}
 
+    /* 作品：四個都用同一種排法，左邊畫面、右邊說明 */
+    .p{display:grid;gap:18px;padding:40px 0;border-top:1px solid var(--border)}
+    .p video,.p .shot{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--border);border-radius:10px;background:#fff;object-fit:cover}
+    .p .shot{object-fit:contain}
+    .p h3{margin:0 0 8px;font-size:19px}
+    .p p{margin:0 0 10px}
+    .p ul{margin:0 0 10px;padding-left:18px}
+    .small{font-size:14px;color:var(--muted)}
+    .row{display:flex;gap:20px;align-items:center;margin-top:16px}
+    .row a{padding:9px 0}
+    .row a.main{padding:9px 16px;border-radius:8px;background:var(--brand);color:#fff}
+    @media (min-width:720px){.p{grid-template-columns:1.15fr 1fr;gap:36px;align-items:center}}
 
-    /* Project card */
-    .p{display:flex;flex-direction:column;gap:8px}
-    .p h3{margin:0;font-size:16px}
-    .eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase}
+    /* 播放前只放一個播放鈕，按了才出現控制列 */
+    .player{position:relative}
+    .play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
+    .play::before{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(29,34,43,.78)}
+    .play::after{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border:solid transparent;border-width:10px 0 10px 17px;border-left-color:#fff}
+    .play:hover::before{background:var(--brand)}
+    .play:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:10px}
 
-    /* 主打作品：整列寬，桌機左影片右文字 */
-    .feature{grid-column:1/-1}
-    .feature h4{margin:16px 0 4px;font-size:15px}
-    .feature ul{margin:0;padding-left:20px}
-    @media (min-width:720px){.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start} .feature h3,.feature h4{margin-top:0} .backend{grid-column:1/-1} .backend ul{columns:2;column-gap:36px} .backend li{break-inside:avoid}}
-
-    /* 三個網站版型：整列寬，每張圖連到一個網站 */
-    .sites{grid-column:1/-1}
-    .sites{display:grid;gap:14px;margin-top:4px}
-    .sites a{color:var(--text)}
-    .sites img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
-    .sites span{display:block;font-size:13px;color:var(--muted)}
-    @media (min-width:720px){.sites{grid-template-columns:repeat(3,1fr)}}
-
-    .about{color:#444}
-    .about p{margin:0 0 12px}
-    .about p:last-child{margin-bottom:0}
+    .plain{padding:36px 0;border-top:1px solid var(--border)}
+    .plain p{margin:0 0 6px}
 
     /* Footer */
     footer{padding:20px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -98,129 +77,92 @@
     <!-- Hero -->
     <section class="hero">
       <h1>護理背景，做醫療網站和資料分析</h1>
-      <nav class="works" aria-label="作品">
-        <a href="#carelink"><strong>CareLink</strong><span>長照交接系統，含後端</span></a>
-        <a href="#qinghe"><strong>青禾診所</strong><span>診所網站練習</span></a>
-        <a href="#google-stock"><strong>Google Stock</strong><span>股票資料分析</span></a>
-        <a href="#care-site"><strong>Care Site</strong><span>課堂的 HTML／CSS 實作</span></a>
-      </nav>
-      <h2 class="used">作品用到的技術</h2>
-      <dl class="skills">
-        <div><dt>網頁</dt><dd>HTML／CSS、JavaScript、React、TypeScript</dd></div>
-        <div><dt>後端與資料庫</dt><dd>Node.js、Express、Prisma、MySQL</dd></div>
-        <div><dt>資料分析</dt><dd>Python（pandas、Matplotlib、Seaborn）</dd></div>
-        <div><dt>測試</dt><dd>Vitest、Playwright</dd></div>
-      </dl>
     </section>
 
-
-<!-- Projects -->
-
-  <section id="projects" class="grid">
-    <!-- CareLink -->
-    <article class="card feature" id="carelink">
-      <video controls muted playsinline preload="metadata"
-            poster="./assets/carelink-cover.webp"
-            style="width:100%;border-radius:12px;aspect-ratio:16/9">
-        <source src="./assets/carelink-walkthrough.mp4" type="video/mp4">
-        您的瀏覽器不支援影片播放。
-      </video>
+    <!-- Projects -->
+    <section id="projects">
+    <article class="p" id="carelink">
+      <div class="player">
+        <video controls muted playsinline preload="metadata" poster="./assets/carelink-cover.webp" aria-label="CareLink 操作影片">
+          <source src="./assets/carelink-walkthrough.mp4" type="video/mp4">
+          您的瀏覽器不支援影片播放。
+        </video>
+      </div>
       <div>
         <h3>CareLink 長照交接系統</h3>
-        <p class="muted">讓家人和居服員一起記錄長輩的用藥、回診、照護日誌與耗材，換人照顧也接得上。需求來自課程小組的四場照顧者訪談。前端用<strong> React + TypeScript</strong>，後端用<strong> Node.js + Express + MySQL</strong>。<br>個人作品，開發過程使用 AI（Claude）</p>
-        <div class="row">
-          <a class="btn primary" href="./carelink/index.html" target="_blank" rel="noopener">Live Demo</a>
-          <a class="btn" href="https://github.com/lcxuan13/carelink" target="_blank" rel="noopener">Source</a>
-        </div>
-        <p class="muted" style="margin-bottom:0;font-size:13px">線上試用版只有前端畫面，沒有連接後端；後端程式在 Source 的 backend 資料夾。人物與照顧資料皆為虛構，機構來自政府公開名單。</p>
-      </div>
-      <div class="backend">
-        <h4>後端做了什麼</h4>
-        <ul class="muted">
-          <li><strong>避免重複給藥登記</strong>：兩位家人同時登記同一劑藥，只有一人會成功</li>
-          <li><strong>隔離不同家庭的資料</strong>：API 檢查權限，資料庫也會拒絕跨家庭的紀錄</li>
-          <li><strong>整理政府長照名單</strong>：每天更新 20 份縣市資料，並收錄全國 4,618 個喘息單位；來源故障時保留舊資料</li>
-          <li><strong>自動測試</strong>：114 項後端測試、14 項主要流程的瀏覽器測試</li>
+        <p>讓家人和居服員一起記錄長輩的用藥、回診和照護日誌，換人照顧也接得上。</p>
+        <ul class="small">
+          <li>兩人同時登記同一劑藥，只有一人會成功</li>
+          <li>每個家庭只看得到自己的資料</li>
+          <li>每天更新政府長照名單，後端測試 114 項</li>
         </ul>
+        <p class="small">React、TypeScript、Node.js、Express、MySQL<br>個人作品，開發過程使用 AI（Claude）。線上試用版只有前端，後端在 Source。</p>
+        <div class="row">
+          <a class="main" href="./carelink/index.html" target="_blank" rel="noopener">Live Demo</a>
+          <a href="https://github.com/lcxuan13/carelink" target="_blank" rel="noopener">Source</a>
+        </div>
       </div>
     </article>
 
-    <!-- 青禾診所 -->
-    <article class="card" id="qinghe">
-      <video controls muted playsinline preload="metadata"
-            poster="./assets/qinghe-cover.webp"
-            style="width:100%;border-radius:12px;aspect-ratio:16/9">
-        <source src="./assets/qinghe-walkthrough.mp4" type="video/mp4">
-        您的瀏覽器不支援影片播放。
-      </video>
-      <h3>青禾家庭醫學科診所</h3>
-      <p class="muted">網站練習，主題是虛構的家醫科診所。病人可以先寫好看診單，進診間直接給醫師看；首頁會顯示今天誰看診、掛號到幾點。用<strong> HTML／CSS／JavaScript </strong>製作。<br>個人作品</p>
-      <div class="row">
-        <a class="btn primary" href="./qinghe-clinic/index.html" target="_blank" rel="noopener">Live Demo</a>
-        <a class="btn" href="https://github.com/lcxuan13/qinghe-clinic" target="_blank" rel="noopener">Source</a>
+    <article class="p" id="qinghe">
+      <div class="player">
+        <video controls muted playsinline preload="metadata" poster="./assets/qinghe-cover.webp" aria-label="青禾家庭醫學科診所 操作影片">
+          <source src="./assets/qinghe-walkthrough.mp4" type="video/mp4">
+          您的瀏覽器不支援影片播放。
+        </video>
+      </div>
+      <div>
+        <h3>青禾家庭醫學科診所</h3>
+        <p>診所網站練習。病人先寫好看診單，進診間直接給醫師看；首頁會顯示現在誰看診、掛號到幾點。</p>
+        <p class="small">HTML／CSS、JavaScript<br>個人作品，診所為虛構。</p>
+        <div class="row">
+          <a class="main" href="./qinghe-clinic/index.html" target="_blank" rel="noopener">Live Demo</a>
+          <a href="https://github.com/lcxuan13/qinghe-clinic" target="_blank" rel="noopener">Source</a>
+        </div>
       </div>
     </article>
 
-    <!-- Google Stock -->
-    <article class="card" id="google-stock">
-      <img src="./assets/google-stock.webp" alt="Google 收盤價與移動平均線圖"
-           style="width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:contain;background:#fff">
-      <h3>Google Stock Analysis</h3>
-      <p class="muted">用<strong> Python </strong>整理 Google 2015 到 2024 年的股價，看長期趨勢、移動平均和每年漲跌。<br>個人作品</p>
-      <div class="row">
-        <a class="btn primary" href="https://github.com/lcxuan13/Google-stock-2015-2024/blob/main/google_stock.ipynb" target="_blank" rel="noopener">分析過程</a>
-        <a class="btn" href="https://github.com/lcxuan13/Google-stock-2015-2024" target="_blank" rel="noopener">Source</a>
+    <article class="p" id="google-stock">
+      <img class="shot" src="./assets/google-stock.webp" alt="Google 收盤價與移動平均線圖">
+      <div>
+        <h3>Google Stock Analysis</h3>
+        <p>整理 Google 2015 到 2024 年的股價，看長期趨勢、移動平均和每年漲跌。</p>
+        <p class="small">Python（pandas、Matplotlib、Seaborn）<br>個人作品</p>
+        <div class="row">
+          <a class="main" href="https://github.com/lcxuan13/Google-stock-2015-2024/blob/main/google_stock.ipynb" target="_blank" rel="noopener">分析過程</a>
+          <a href="https://github.com/lcxuan13/Google-stock-2015-2024" target="_blank" rel="noopener">Source</a>
+        </div>
       </div>
     </article>
 
-    <!-- Care Site -->
-    <article class="card feature" id="care-site">
-      <video controls muted playsinline preload="metadata"
-            poster="./assets/care-cover.webp"
-            style="width:100%;border-radius:12px;aspect-ratio:16/9">
-        <source src="./assets/care-walkthrough.mp4" type="video/mp4">
-        您的瀏覽器不支援影片播放。
-      </video>
+    <article class="p" id="care-site">
+      <div class="player">
+        <video controls muted playsinline preload="metadata" poster="./assets/care-cover.webp" aria-label="Care Site 操作影片">
+          <source src="./assets/care-walkthrough.mp4" type="video/mp4">
+          您的瀏覽器不支援影片播放。
+        </video>
+      </div>
       <div>
         <h3>Care Site 醫療網站版型</h3>
-        <p class="muted">課堂的<strong> HTML／CSS </strong>實作。醫美、月子中心、健康資訊三個主題，各做一種版型，手機和電腦都能看。表單和切換說明等互動用少量 JavaScript，後續修改使用 AI。<br>機構與內容皆為虛構</p>
+        <p>課堂實作。醫美、月子中心、健康資訊三個主題，各做一種版型，手機和電腦都能看。</p>
+        <p class="small">HTML／CSS，少量 JavaScript<br>後續修改使用 AI，機構與內容皆為虛構。</p>
         <div class="row">
-          <a class="btn primary" href="./care_site/index.html" target="_blank" rel="noopener">Live Demo</a>
-          <a class="btn" href="https://github.com/lcxuan13/portfolio/tree/main/care_site" target="_blank" rel="noopener">Source</a>
+          <a class="main" href="./care_site/index.html" target="_blank" rel="noopener">Live Demo</a>
+          <a href="https://github.com/lcxuan13/portfolio/tree/main/care_site" target="_blank" rel="noopener">Source</a>
         </div>
       </div>
-      <div class="sites">
-        <a href="./care_site/aesthetic/index.html" target="_blank" rel="noopener">
-          <img src="./assets/care-aesthetic.webp" alt="SkinVerse 醫美網站首頁" loading="lazy">
-          <strong>SkinVerse 醫美</strong>
-          <span>預約表單依門診時間限制可選時段，療程卡片可翻面</span>
-        </a>
-        <a href="./care_site/postpartum/index.html" target="_blank" rel="noopener">
-          <img src="./assets/care-postpartum.webp" alt="初禾月子中心網站首頁" loading="lazy">
-          <strong>初禾月子中心</strong>
-          <span>滑過會展開的特色卡片、入住資訊與樓層地圖</span>
-        </a>
-        <a href="./care_site/wellness/index.html" target="_blank" rel="noopener">
-          <img src="./assets/care-wellness.webp" alt="身心健康誌網站首頁" loading="lazy">
-          <strong>身心健康誌</strong>
-          <span>跑馬燈、可展開的文章與健康影音</span>
-        </a>
-      </div>
     </article>
-
-  </section>
+    </section>
 
     <!-- About -->
-    <section id="about">
+    <section id="about" class="plain">
       <h2>關於我</h2>
-      <div class="card about">
-        <p>有護理師執照，在診所當過一年護理師。</p>
-        <p>臺北商業大學資訊管理學系畢業，實習三個月，協助 SQL Server 移轉到 MySQL 的資料核對，也測試內部系統。</p>
-      </div>
+      <p>有護理師執照，在診所當過一年護理師。</p>
+      <p>臺北商業大學資訊管理學系畢業，實習三個月，協助 SQL Server 移轉到 MySQL 的資料核對，也測試內部系統。</p>
     </section>
 
     <!-- Contact -->
-    <section id="contact">
+    <section id="contact" class="plain">
       <h2>Contact</h2>
       <p class="muted">Email：<a href="mailto:xuan121391@gmail.com">xuan121391@gmail.com</a> ｜ GitHub：<a href="https://github.com/lcxuan13" rel="noopener">github.com/lcxuan13</a></p>
     </section>
@@ -230,5 +172,22 @@
     </footer>
   </main>
 
+  <script>
+    document.querySelectorAll('.player').forEach(function (box) {
+      var video = box.querySelector('video');
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'play';
+      button.setAttribute('aria-label', '播放' + video.getAttribute('aria-label'));
+      video.controls = false;
+      box.append(button);
+      button.addEventListener('click', function () {
+        button.remove();
+        video.controls = true;
+        video.focus();
+        video.play();
+      });
+    });
+  </script>
 </body>
 </html>
