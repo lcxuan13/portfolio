@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青禾家庭醫學科診所</title>
+<meta name="description" content="青禾家庭醫學科診所：本週門診時間、休診公告、掛號須知、看診項目、醫師與交通資訊。">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/site.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html">青禾<small>家庭醫學科診所</small></a>
+  <input class="menu" type="checkbox" id="menu" aria-label="開啟選單" aria-controls="nav">
+  <label class="burger" for="menu" aria-hidden="true">選單</label>
+  <nav id="nav" aria-label="主要導覽">
+    <label class="shut" for="menu" aria-hidden="true">關閉</label>
+    <a href="pages/news.html">最新公告</a>
+    <a href="pages/schedule.html">門診時間</a>
+    <div class="drop"><button type="button" aria-expanded="false">看診項目</button><div class="sub"><a href="pages/general.html">一般門診</a><a href="pages/chronic.html">慢性病追蹤</a><a href="pages/prevention.html">健檢與報告說明</a><a href="pages/vaccination.html">疫苗諮詢</a><a href="pages/lifestyle.html">體重與睡眠</a><a href="pages/integrated.html">多科用藥整理</a></div></div>
+    <div class="drop"><button type="button" aria-expanded="false">就診須知</button><div class="sub"><a href="pages/guide.html">掛號與費用</a><a href="pages/slip.html">看診單</a><a href="pages/faq.html">常見問題</a></div></div>
+    <div class="drop"><button type="button" aria-expanded="false">關於診所</button><div class="sub"><a href="pages/clinic.html">醫師介紹</a><a href="pages/visit.html">交通與停車</a></div></div>
+    <div class="drop"><button type="button" aria-expanded="false">健康衛教</button><div class="sub"><a href="pages/health.html">全部文章</a><a href="pages/health.html?category=預防保健">預防保健</a><a href="pages/health.html?category=慢性病管理">慢性病管理</a><a href="pages/health.html?category=生活健康">生活健康</a></div></div>
+    <a class="go" href="pages/appointment.html">線上預約</a>
+  </nav>
+  <label class="scrim" for="menu" aria-hidden="true"></label>
+</div></header>
+<main id="main">
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1758691461990-03b49d969495?auto=format&q=75&w=1800&h=1200&fit=crop" width="1800" height="1200" alt="醫師在桌前寫病歷，對面坐著病人">
+  <div class="panel">
+    <h1><span>青禾</span><small>家庭醫學科診所</small></h1>
+    <div class="now"><div id="today"><strong>週一至週五 09:00–12:00、14:00–18:00</strong><span>週六 14:00–18:00，週日休診</span></div>
+    <p class="queue" aria-live="polite" hidden>目前看診號碼<strong></strong></p>
+    <a class="btn" href="pages/appointment.html">線上預約</a><a class="tel" href="tel:0223456789">02-2345-6789</a></div>
+  </div>
+</section>
+<section class="alert" aria-label="公告"><a href="pages/news-newyear.html"><b>公告</b>1/1（五）元旦休診，1/2（六）下午照常看診</a></section>
+<section class="sec in" id="schedule"><h2>門診時間</h2>
+  <p class="swipe small">左右滑看整週</p><div class="scroll" tabindex="0" role="region" aria-label="本週班表"><table class="week"><thead><tr><th><span class="skip">時段</span></th><th data-d="1">一</th><th data-d="2">二</th><th data-d="3">三</th><th data-d="4">四</th><th data-d="5">五</th><th data-d="6">六</th><th data-d="0">日</th></tr></thead><tbody>
+  <tr><th>上午<small>09:00–12:00</small></th><td data-d="1">林予安</td><td data-d="2">陳以恆</td><td data-d="3">林予安</td><td data-d="4">陳以恆</td><td data-d="5">林予安</td><td data-d="6" class="off">休診</td><td data-d="0" class="off">休診</td></tr>
+  <tr><th>下午<small>14:00–18:00</small></th><td data-d="1">陳以恆</td><td data-d="2">林予安</td><td data-d="3">陳以恆</td><td data-d="4">林予安</td><td data-d="5">陳以恆</td><td data-d="6">陳以恆</td><td data-d="0" class="off">休診</td></tr></tbody></table></div>
+  <p class="small">上午診掛號到 11:30，下午診掛號到 17:30。<a href="pages/schedule.html">休診日與可掛號時段</a></p></section>
+<section class="split flip"><div class="shot"><img src="images/slip-doctor.png" width="780" height="1500" alt="看診單給醫師看的畫面：主要問題、想問的事、用藥和過敏" loading="lazy"></div>
+  <div><h2>看診單</h2><p>進診間就忘記要問什麼的人，可以先在手機上寫好，再直接拿給醫師看。寫的東西只留在你手機裡。</p><p><a class="btn" href="pages/slip.html">寫看診單</a></p></div></section>
+<section class="split sand"><img src="https://images.unsplash.com/photo-1631815587646-b85a1bb027e1?auto=format&q=75&w=900&h=1100&fit=crop&crop=bottom&sat=-45" width="900" height="1100" alt="看診時量血壓" loading="lazy">
+  <div><h2>看診項目</h2><dl class="items"><div><dt><a href="pages/general.html">一般門診</a></dt><dd>感冒、拉肚子、頭痛，不知道掛哪科也先來這裡</dd></div><div><dt><a href="pages/chronic.html">慢性病追蹤</a></dt><dd>三高回診、拿藥、抽血</dd></div><div><dt><a href="pages/prevention.html">健檢與報告說明</a></dt><dd>報告有紅字，拿來問</dd></div><div><dt><a href="pages/vaccination.html">疫苗諮詢</a></dt><dd>流感、肺炎鏈球菌、帶狀疱疹，還有出國前</dd></div><div><dt><a href="pages/lifestyle.html">體重與睡眠</a></dt><dd>減重、失眠，要先預約</dd></div><div><dt><a href="pages/integrated.html">多科用藥整理</a></dt><dd>藥太多包，全部帶來對一次</dd></div></dl></div></section>
+<section class="sec in duo"><div><h2>最新公告</h2><ul class="news">
+    <li><time datetime="2026-12-28">12.28</time><a href="pages/news-newyear.html">元旦休診一天</a></li>
+    <li><time datetime="2026-12-24">12.24</time><a href="pages/news-flu.html">公費流感疫苗還可以打，1/5 起長輩可打加強型</a></li>
+    <li><time datetime="2026-12-23">12.23</time><a href="pages/news-roster.html">1 月門診班表</a></li>
+    <li><time datetime="2026-12-01">12.01</time><a href="pages/news-weight.html">體重諮詢開放預約</a></li></ul></div>
+  <div id="rules"><h2>掛號與費用</h2><p>掛號費 150 元，部分負擔照健保規定。記得帶健保卡，第一次來的人早 10 分鐘到，要填資料。</p><p>過號了跟櫃台說一聲就好，不用重掛。有發燒或咳嗽，請戴口罩。</p>
+    <p class="sos">胸痛、喘不過氣、單側無力或意識不清，請直接打 119。</p><p><a href="pages/guide.html">完整掛號說明</a></p></div></section>
+<section class="sec in"><h2>看診醫師</h2><div class="docs"><div><h3>林予安<small>醫師</small></h3><div><p>主要看高血壓、糖尿病和高血脂的長期追蹤，也幫忙看健檢報告。第一次來請帶藥袋和最近的抽血報告。</p><p class="small">週一、三、五上午，週二、四下午</p><p><a href="pages/clinic.html">學經歷</a></p></div></div><div><h3>陳以恆<small>醫師</small></h3><div><p>感冒、腸胃不舒服，或是要打疫苗、出國前想問的事，都可以掛陳醫師。週六下午固定由陳醫師看診。</p><p class="small">週二、四上午，週一、三、五、六下午</p><p><a href="pages/clinic.html">學經歷</a></p></div></div></div></section>
+<section class="sec in duo"><div><img src="images/map.svg" width="800" height="520" alt="示意地圖：診所在光庭路 18 號，介於禾風街與青田街之間。從捷運青禾站 1 號出口沿禾風街走到光庭路口即達，附近有光庭路口公車站與停車場。"></div><div><h2>交通與停車</h2><table class="info"><tbody><tr><th>地址</th><td>台北市青禾區光庭路 18 號</td></tr><tr><th>捷運</th><td>青禾站 1 號出口，沿禾風街走約 5 分鐘</td></tr><tr><th>公車</th><td>「光庭路口」站下車</td></tr><tr><th>停車</th><td>診所沒有停車位，可停青田街旁停車場</td></tr><tr><th>電話</th><td><a href="tel:0223456789">02-2345-6789</a></td></tr></tbody></table><p style="margin-top:16px"><a href="pages/visit.html">怎麼走到診所</a></p></div></section>
+</main>
+<footer class="foot"><div class="in">
+  <div><b>青禾家庭醫學科診所</b>台北市青禾區光庭路 18 號<br>電話 <a href="tel:0223456789">02-2345-6789</a></div>
+  <div>週一至週五 09:00–12:00、14:00–18:00<br>週六 14:00–18:00<br>週日及國定假日休診</div>
+  <p>本網站為個人作品，診所、醫師、地址與電話皆為虛構，無法實際掛號。</p>
+</div></footer>
+<nav class="quick" aria-label="快捷功能"><a href="pages/schedule.html">門診時間</a><a href="pages/appointment.html">預約</a><a href="pages/slip.html">看診單</a><a href="tel:0223456789">打電話</a></nav>
+<script src="js/data.js"></script>
+<script src="js/site.js?v=4"></script>
+</body>
+</html>
