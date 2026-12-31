@@ -696,6 +696,24 @@
                     width: 62%;
                 }
             }
+                    /* 拿掉裝飾：不加底線、陰影、膠囊形，字距回到一般 */
+            body { background-color: #fff; }
+            h1, .main_nav, .button, button[type="submit"], .hot p.time { letter-spacing: normal; }
+            .text, .hot-text, .movie_yt h2, .hot p.name {
+                font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+                letter-spacing: normal;
+                background: none;
+            }
+            .text { padding-bottom: 0; margin-bottom: 20px; }
+            .hot-text { padding-bottom: 0; }
+            .banner-title, .banner-tags span { letter-spacing: 2px; }
+            .banner-title { border-bottom: none; }
+            .banner-tags span, .movie_container .banner-vials, form, form select, form input,
+            form input[type="date"], button[type="submit"], .slides, .flip-front, .flip-back {
+                border-radius: 4px;
+            }
+            .movie_container .banner-vials { filter: none; box-shadow: none; }
+            form { border: 1px solid #ddd; box-shadow: none; }
         </style>
     </head>
     <body>
@@ -703,7 +721,7 @@
                 <a href="../index.html">
                     <img class="logo" src="./images/logo1.svg" alt="回到作品首頁">
                 </a>
-                <h1>SkinVerse<small>AESTHETIC CLINIC</small></h1>
+                <h1>SkinVerse</h1>
             <nav>
                 <ul class="main_nav">
                     <li><a class="button" href="#booking">預約</a></li>

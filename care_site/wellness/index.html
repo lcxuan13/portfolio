@@ -628,13 +628,28 @@
             .smallnews { align-items: flex-start; }
             .smallnews img { flex-shrink: 0; }
             .smallnews .news-more { margin-top: 4px; font-size: 16px; font-weight: normal; line-height: 1.7; color: #4d5f73; }
+                    /* 拿掉裝飾：不加底線、陰影、圓角，字距回到一般 */
+            body, nav { background-color: #fff; }
+            .caption h1, .summary, .Global, .headline, .right h2, .more-news h2 {
+                font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+                letter-spacing: normal;
+            }
+            nav a, .breaking-news .label, .recommend-button { letter-spacing: normal; }
+            .headline { margin-bottom: 8px; }
+            .headline::after { display: none; }
+            .news-item img, .news-item1 img, .smallnews img, .right,
+            .main-video iframe, .video-item iframe {
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .recommend-button { border-radius: 4px; }
         </style>
     </head>
     <body>
         <div class="caption">
             <a href="../index.html">
                 <img class="logo" src="./images/logo3.svg" alt="回到作品首頁"></a>
-            <h1 class="caption-text"><small>Mind &amp; Body Daily</small>身心健康誌</h1>
+            <h1 class="caption-text">身心健康誌</h1>
         </div>
         <div class="breaking-news">
             <div class="label">提醒！</div>
@@ -657,25 +672,25 @@
         </nav>
         <div class="focus" id="focus">
             <div class="summary">焦點提要</div>
-            <div class="date">本週主題 睡得好、動得對</div>
+            <div class="date">本週主題：睡眠和骨盆底肌</div>
         </div>
         <div class="news1">
             <div class="news-item">
-                <img src="./images/news1.jpg" alt="夜晚在床上睡覺的人">
+                <img src="./images/news1.jpg" alt="亮著床頭燈的臥室">
                 <div>
                     <div class="headline">躺了很久還是睡不著？先從睡前習慣開始調整</div>
                     <p>固定起床時間、睡前少滑手機、下午之後少喝咖啡，都是可以先試的方法。如果失眠持續影響白天生活，建議找醫師評估。</p>
                 </div>
             </div>
             <div class="news-item1" id="pelvic">
-                <img src="./images/news2.jpg" style="object-position: 50% 65%" alt="躺在瑜珈墊上伸展">
+                <img src="./images/news2.jpg" alt="架上捲好的瑜珈墊">
                 <div>
-                    <div class="headline">骨盆底肌怎麼練？找對肌肉，比做很多下更重要</div>
+                    <div class="headline">骨盆底肌怎麼練？先找對肌肉</div>
                     <p>骨盆底肌支撐膀胱、子宮和直腸。練習時像忍住排氣一樣輕輕收縮，再完全放鬆，不要憋氣。若會疼痛或不確定做得對不對，請先找物理治療師。</p>
                 </div>
             </div>
             <div class="news-item" id="mind">
-                <img src="./images/news3.jpg" style="object-position: 50% 38%" alt="在室內盤腿練習呼吸">
+                <img src="./images/news3.jpg" alt="家裡窗邊的沙發">
                 <div>
                     <div class="headline">緊張的時候，試試慢慢吐氣</div>
                     <p>找個舒服的姿勢，用鼻子吸氣，再用更長的時間慢慢吐氣，重複幾分鐘。如果覺得頭暈，就停下來恢復平常的呼吸。</p>
@@ -685,28 +700,28 @@
         <div class="news2" id="daily">
             <div class="left">
                 <div class="smallnews">
-                    <img src="./images/news4.jpg" style="object-position: 50% 30%" alt="在辦公桌前伸展">
+                    <img src="./images/news4.jpg" alt="整齊的辦公桌和椅子">
                     <div>
                         <p class="news-text">久坐上班族 每小時起來動一動</p>
                         <p class="news-more">站起來走幾分鐘、伸展肩頸，讓固定太久的肌肉休息一下。</p>
                     </div>
                 </div>
                 <div class="smallnews">
-                    <img src="./images/news5.jpg" alt="一杯水與時鐘">
+                    <img src="./images/news5.jpg" alt="正在倒水的玻璃杯">
                     <div>
                         <p class="news-text">怕漏尿就不喝水？反而可能更不舒服</p>
                         <p class="news-more">喝太少會讓尿液變濃，可能刺激膀胱，也容易便祕。有心臟或腎臟疾病的人，喝水量請先問醫師。</p>
                     </div>
                 </div>
                 <div class="smallnews">
-                    <img src="./images/news6.jpg" style="object-position: 50% 30%" alt="媽媽抱著寶寶">
+                    <img src="./images/news6.jpg" alt="毛毯裡的寶寶小腳">
                     <div>
                         <p class="news-text">產後情緒起伏大 家人可以怎麼陪伴</p>
                         <p class="news-more">先聽對方說，再一起分擔家務和夜間照顧。如果低落超過兩週，請陪同就醫。</p>
                     </div>
                 </div>
                 <div class="smallnews">
-                    <img src="./images/news7.jpg" alt="朋友在咖啡廳聊天">
+                    <img src="./images/news7.jpg" alt="兩個人坐在窗邊聊天">
                     <div>
                         <p class="news-text">朋友心情不好時 先聽，不急著給建議</p>
                         <p class="news-more">可以先問「你想聊聊嗎？」。如果對方提到想傷害自己，請陪在身邊，並撥打安心專線 1925。</p>

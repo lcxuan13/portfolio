@@ -442,13 +442,27 @@
             @media (max-width: 768px) {
                 .sign button { width: 84px; letter-spacing: 1px; }
             }
+                    /* 拿掉裝飾：不加底線、陰影、大圓角，字距回到一般 */
+            body, .nav-bar, .sign { background-color: #fff; }
+            .header h1, .h1, .exhibit h2 {
+                font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+                letter-spacing: normal;
+            }
+            .nav-bar a, .sign p, .intelligence .card .card-text { letter-spacing: normal; }
+            .nav-bar a { border-radius: 0; }
+            .h1 { padding-bottom: 20px; }
+            .h1::after { display: none; }
+            .intelligence .card, .dynamic, .dynamic p, .exhibit img {
+                border-radius: 4px;
+                box-shadow: none;
+            }
         </style>
     </head>
     <body>
         <header class="header">
             <a href="../index.html">
                 <img class="logo" src="./images/logo2.svg" alt="回到作品首頁"></a>
-            <h1>初禾月子中心<small>CHUHE POSTPARTUM CARE</small></h1>
+            <h1>初禾月子中心</h1>
         </header>
         <nav class="nav-bar">
             <a href="#info">入住資訊</a>
