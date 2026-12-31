@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
 
   <title>林靖軒 作品集</title>
-  <meta name="description" content="林靖軒的作品集：CareLink 長照交接系統、青禾家庭醫學科診所網站、Google 股票資料分析。">
+  <meta name="description" content="林靖軒的作品集：CareLink 長照交接系統、青禾家庭醫學科診所網站、三個醫療主題的網站版型、Google 股票資料分析。">
   <style>
     :root{ --bg:#fafafa; --card:#fff; --text:#222; --muted:#666; --brand:#2f6feb; --border:#eaeaea; --radius:12px; }
     *{box-sizing:border-box}
@@ -54,6 +54,14 @@
     .feature ul{margin:0;padding-left:20px}
     @media (min-width:720px){.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start} .feature h3,.feature h4{margin-top:0} .backend{grid-column:1/-1} .backend ul{columns:2;column-gap:36px} .backend li{break-inside:avoid}}
 
+    /* 三個網站版型：整列寬，每張圖連到一個網站 */
+    .sites{grid-column:1/-1}
+    .sites{display:grid;gap:14px;margin-top:4px}
+    .sites a{color:var(--text)}
+    .sites img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+    .sites span{display:block;font-size:13px;color:var(--muted)}
+    @media (min-width:720px){.sites{grid-template-columns:repeat(3,1fr)}}
+
     /* Footer */
     footer{padding:20px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </style>
@@ -76,10 +84,11 @@
       <div class="card">
         <h2>護理背景，做醫療網站和資料分析</h2>
         <p class="muted">
-          這裡放了三個個人作品：<br>
+          這裡放了四個作品：<br>
           <div class="p1">
             <strong>CareLink</strong> — 長照交接系統，含後端與資料庫<br>
             <strong>青禾診所</strong> — 家庭醫學科診所網站<br>
+            <strong>Care Site</strong> — 課堂的 HTML／CSS 實作，三個醫療主題<br>
             <strong>Google Stock</strong> — 股票資料分析
           </div>
         </p>
@@ -119,15 +128,15 @@
         <div class="row">
           <a class="btn primary" href="./carelink/index.html" target="_blank" rel="noopener">Live Demo</a>
         </div>
-        <p class="muted" style="margin-bottom:0;font-size:13px">線上試用版只有前端畫面，資料皆為虛構，沒有連接後端。</p>
+        <p class="muted" style="margin-bottom:0;font-size:13px">線上試用版只有前端畫面，沒有連接後端。人物與照顧資料皆為虛構，機構來自政府公開名單。</p>
       </div>
       <div class="backend">
         <h4>後端做了什麼</h4>
         <ul class="muted">
           <li><strong>避免重複給藥登記</strong>：兩位家人同時登記同一劑藥，只有一人會成功</li>
           <li><strong>隔離不同家庭的資料</strong>：API 檢查權限，資料庫也會拒絕跨家庭的紀錄</li>
-          <li><strong>串接政府開放資料</strong>：每天同步 29 份長照機構資料，來源故障時保留舊資料</li>
-          <li><strong>自動測試</strong>：99 項後端測試、11 項主要流程的瀏覽器測試</li>
+          <li><strong>整理政府長照名單</strong>：每天更新 20 份縣市資料，並收錄全國 4,618 個喘息單位；來源故障時保留舊資料</li>
+          <li><strong>自動測試</strong>：114 項後端測試、14 項主要流程的瀏覽器測試</li>
         </ul>
       </div>
     </article>
@@ -157,6 +166,41 @@
       <div class="row">
         <a class="btn primary" href="https://github.com/lcxuan13/Google-stock-2015-2024/blob/main/google_stock.ipynb" target="_blank" rel="noopener">分析過程</a>
         <a class="btn" href="https://github.com/lcxuan13/Google-stock-2015-2024" target="_blank" rel="noopener">Source</a>
+      </div>
+    </article>
+
+    <!-- Care Site -->
+    <article class="card feature">
+      <video controls muted playsinline preload="metadata"
+            poster="./assets/care-cover.webp"
+            style="width:100%;border-radius:12px;aspect-ratio:16/9">
+        <source src="./assets/care-walkthrough.mp4" type="video/mp4">
+        您的瀏覽器不支援影片播放。
+      </video>
+      <div>
+        <h3>Care Site 醫療網站版型</h3>
+        <p class="muted">課堂的<strong> HTML／CSS </strong>實作。醫美、月子中心、健康資訊三個主題，各做一種版型，手機和電腦都能看。表單和切換說明等互動用少量 JavaScript。<br>機構與內容皆為虛構</p>
+        <div class="row">
+          <a class="btn primary" href="./care_site/index.html" target="_blank" rel="noopener">Live Demo</a>
+          <a class="btn" href="https://github.com/lcxuan13/portfolio/tree/main/care_site" target="_blank" rel="noopener">Source</a>
+        </div>
+      </div>
+      <div class="sites">
+        <a href="./care_site/aesthetic/index.html" target="_blank" rel="noopener">
+          <img src="./assets/care-aesthetic.webp" alt="SkinVerse 醫美網站首頁" loading="lazy">
+          <strong>SkinVerse 醫美</strong>
+          <span>預約表單依門診時間限制可選時段，療程卡片可翻面</span>
+        </a>
+        <a href="./care_site/postpartum/index.html" target="_blank" rel="noopener">
+          <img src="./assets/care-postpartum.webp" alt="初禾月子中心網站首頁" loading="lazy">
+          <strong>初禾月子中心</strong>
+          <span>滑過會展開的特色卡片、入住資訊與樓層地圖</span>
+        </a>
+        <a href="./care_site/wellness/index.html" target="_blank" rel="noopener">
+          <img src="./assets/care-wellness.webp" alt="身心健康誌網站首頁" loading="lazy">
+          <strong>身心健康誌</strong>
+          <span>跑馬燈、可展開的文章與健康影音</span>
+        </a>
       </div>
     </article>
 

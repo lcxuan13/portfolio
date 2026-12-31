@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Care Site 醫療網站作品</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 7vh 5%;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: #fffaf6;
+      text-align: center;
+      color: #3a2a2a;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: 4px;
+    }
+    body > p {
+      margin: 0 0 44px;
+      color: #77625c;
+      letter-spacing: 1px;
+    }
+    .sites {
+      display: flex;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    a {
+      position: relative;
+      flex: 1;
+      height: 58vh;
+      min-height: 340px;
+      overflow: hidden;
+      border-radius: 16px;
+      color: #fff;
+      text-decoration: none;
+      transition: flex 0.5s ease;
+    }
+    a:hover, a:focus-visible { flex: 1.5; }
+    a img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    a span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 80px 16px 28px;
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      background: linear-gradient(transparent, rgba(40, 22, 24, 0.82));
+    }
+    a small {
+      display: block;
+      margin-top: 6px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 14px;
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+    @media (max-width: 768px) {
+      .sites { flex-direction: column; gap: 16px; }
+      a, a:hover, a:focus-visible { flex: none; height: 230px; min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>醫療網站作品</h1>
+  <p>三個主題，三種版型</p>
+  <div class="sites">
+    <a href="./aesthetic/index.html"><img src="./aesthetic/images/hero.jpg" alt=""><span>SkinVerse 醫美<small>預約表單與療程翻面卡</small></span></a>
+    <a href="./postpartum/index.html"><img src="./postpartum/images/hero.jpg" alt=""><span>初禾月子中心<small>展開卡片與樓層地圖</small></span></a>
+    <a href="./wellness/index.html"><img src="./wellness/images/news3.jpg" alt=""><span>身心健康誌<small>跑馬燈與健康影音</small></span></a>
+  </div>
+</body>
+</html>

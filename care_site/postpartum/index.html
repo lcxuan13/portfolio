@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>初禾月子中心</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family:"Helvetica", "Arial","LiHei Pro","黑體-繁","微軟正黑體", sans-serif;
+            }
+            .header {
+                background-color: #c98674; 
+                color: white;
+                display: flex; 
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                margin: 0;
+                gap: 15px; 
+            }
+            .header img {
+                width: 100px; 
+                height: auto; 
+            }
+            .nav-bar {
+                background-color: #f8e6dd;
+                display: flex;
+                justify-content: space-around;
+                padding: 10px 0;
+            }
+            .nav-bar a {
+                text-decoration: none;
+                color: black;
+                font-size: 1em;
+                padding: 5px 10px;
+                transition: background-color 0.3s;
+            }
+            .nav-bar a:hover {
+                background-color: #efcdbd;
+            }
+            .animals {
+                width: 100%;
+                max-height: 500px;
+                object-fit: cover;
+            }
+            .content {
+                text-align: center;
+                padding: 20px;
+                background-color: #f9f9f9;
+            }
+            .sign{
+            display: flex; 
+            justify-content: space-around; 
+            align-items: center; 
+            padding: 20px 0;
+            background-color: #f9f9f9;
+            }
+            .sign div {
+                display: flex; 
+                flex-direction: column;
+                align-items: center;
+                width: 120px; 
+            }
+            .sign img {
+                width: 80px; 
+                height:auto;
+                transition: transform 0.3s ease;
+            }
+            
+            .sign img:hover {
+                transform: scale(1.6); 
+            }
+            .sign p {
+                font-size: 1em;
+                margin-top: 10px;
+            }
+            .intelligence {
+                width: 90vw;
+                height: 300px;
+                display: flex;
+                gap: 20px;
+                justify-content: center; 
+                align-items: center;    
+                overflow: hidden;
+                margin-left: 70px;
+            }
+            .intelligence .card {
+                flex: 1 1 auto;
+                height: 100%;
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                background-size: cover;
+                background-position: center;
+                transition: flex 0.5s ease-in-out, opacity 0.3s;
+                cursor: pointer;
+                position: relative; 
+            }
+            .intelligence .card .content {
+                position: absolute;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                color: #fff;
+                text-align: center;
+                padding: 10px;
+                transition: opacity 0.3s ease-in-out;
+            }
+            .intelligence .card:hover {
+                flex: 3 1 auto; 
+                z-index: 2;
+            }
+            .intelligence .card .card-text {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                color: #fff;
+                text-align: center;
+                padding: 10px;
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out;
+                margin: 0;
+            }
+            .intelligence .card:hover .card-text {
+                opacity: 1; 
+            }
+            .dynamic{
+                height: 20em;
+                background-color: #f7eee9;
+                padding: 20px;
+                border-radius: 10px;
+                margin: 20px auto;
+                max-width: 600px;
+                box-shadow: 0 4px 6px black; 
+                overflow-y: auto;
+            }
+            .dynamic::-webkit-scrollbar {
+                width: 8px; 
+            }
+            .dynamic::-webkit-scrollbar-thumb {
+                border: 1px solid #a9695a;
+                background-color: #c98674; 
+                border-radius: 4px; 
+            }
+            .dynamic::-webkit-scrollbar-track-piece{
+                background:transparent
+            }
+            .dynamic p {
+                background-color: #fff; 
+                border: 1px solid #ddd; 
+                border-radius: 5px; 
+                padding: 10px 15px; 
+                margin-bottom: 10px; 
+                font-size: 1em;
+                line-height: 1.5;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            }
+            .map{
+                width: 70%;
+                height:20%;
+                opacity: 0;
+                transition: opacity 2s ease-in-out;
+                display: block;      
+                margin: 0 auto;
+            }
+            .exhibit {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 20px; 
+                padding: 20px;
+                margin-top: 20px; 
+            }
+            .exhibit img {
+                width: 100%;              
+                max-width: 100%;         
+                aspect-ratio: 16/9;   
+                border-radius: 5px;        
+                box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1); 
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+            .exhibit img:hover{
+                transform: scale(1.03); 
+            }
+            .h1,h2{
+                text-align: center;
+            }
+            .footer{
+                background-color: #c98674; 
+                color:white; 
+                padding: 20px;
+                margin: 0;
+                width:100%;
+                box-sizing: border-box; 
+                margin: 0; 
+            }
+            .footer-text>p {
+                text-align: left;
+                font-size: 20px;
+                font-weight: 700;
+                line-height: 1.6;
+                padding: 20px;
+                margin-top: 20px;
+                width: 100%
+            }
+            .footer-text>p, .intelligence .card .card-text {
+                box-sizing: border-box;
+            }
+            /* 質感調整：排列不變，只調整字體、留白、配色 */
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+                color: #4d3830;
+                background-color: #fffdfb;
+            }
+            .header {
+                padding: 26px 20px;
+                background-color: #f8ece4;
+            }
+            .header img {
+                width: 78px;
+                display: block;
+            }
+            .header h1, .h1, .exhibit h2 {
+                font-family: "Noto Serif TC", "PMingLiU", serif;
+                color: #6b4237;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 34px;
+                letter-spacing: 5px;
+                line-height: 1.25;
+            }
+            .header h1 small {
+                display: block;
+                margin-top: 4px;
+                font-family: Georgia, serif;
+                font-size: 12px;
+                font-weight: normal;
+                letter-spacing: 3px;
+                color: #a15d4a;
+            }
+            .nav-bar {
+                padding: 8px 5%;
+                background-color: #fffdfb;
+            }
+            .nav-bar a {
+                padding: 10px 14px;
+                color: #6b4237;
+                letter-spacing: 2px;
+                border-radius: 20px;
+            }
+            .nav-bar a:hover {
+                background-color: #f8ece4;
+            }
+            .animals {
+                display: block;
+                height: 62vh;
+                max-height: 620px;
+            }
+            .sign {
+                padding: 44px 5%;
+                background-color: #fffdfb;
+            }
+            .sign img {
+                width: 66px;
+            }
+            .sign img:hover {
+                transform: scale(1.15);
+            }
+            .sign p {
+                letter-spacing: 2px;
+            }
+            .h1 {
+                margin: 0;
+                padding: 56px 0 32px;
+                font-size: 30px;
+                letter-spacing: 5px;
+            }
+            .h1::after {
+                content: "";
+                display: block;
+                width: 44px;
+                height: 2px;
+                margin: 14px auto 0;
+                background-color: #c98674;
+            }
+            .intelligence {
+                width: 90%;
+                height: 380px;
+                margin: 0 auto;
+            }
+            .intelligence .card {
+                overflow: hidden;
+                border: none;
+                border-radius: 16px;
+            }
+            .intelligence .card .card-text {
+                padding: 50px 16px 18px;
+                letter-spacing: 1px;
+                background: linear-gradient(transparent, rgba(77, 46, 38, 0.88));
+            }
+            .dynamic {
+                max-width: 820px;
+                margin: 0 auto;
+                border-radius: 16px;
+                background-color: #f8ece4;
+                box-shadow: none;
+            }
+            .dynamic p {
+                margin: 0 0 10px;
+                padding: 13px 18px;
+                border: none;
+                border-radius: 10px;
+                box-shadow: none;
+            }
+            .exhibit {
+                gap: 32px;
+                margin-top: 0;
+                padding: 0 5% 72px;
+            }
+            .exhibit img {
+                display: block;
+                border-radius: 14px;
+                box-shadow: 0 8px 24px rgba(107, 66, 55, 0.12);
+            }
+            .exhibit h2 {
+                margin: 16px 0 0;
+                font-size: 20px;
+                letter-spacing: 3px;
+            }
+            .footer {
+                padding: 44px 5%;
+                background-color: #6b4237;
+            }
+            .footer-text>p {
+                margin: 0 0 16px;
+                padding: 0;
+                font-size: 16px;
+                font-weight: normal;
+                line-height: 1.9;
+            }
+            .footer .note {
+                font-size: 16px;
+                font-weight: 400;
+                margin-top: 0;
+                padding-top: 0;
+            }
+            @media (max-width: 768px) {
+                .nav-bar {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                }
+                .sign div {
+                    width: 80px;
+                }
+                .sign img {
+                    width: 60px;
+                }
+                .intelligence {
+                    width: auto;
+                    height: 600px;
+                    flex-direction: column;
+                    margin: 0 20px;
+                }
+                .intelligence .card {
+                    width: 100%;
+                }
+                .intelligence .card .card-text {
+                    opacity: 1;
+                    box-sizing: border-box;
+                }
+                .dynamic {
+                    margin: 20px;
+                }
+                .map {
+                    width: 94%;
+                }
+                .header h1 {
+                    font-size: 26px;
+                    letter-spacing: 3px;
+                }
+                .header h1 small {
+                    font-size: 10px;
+                    letter-spacing: 1px;
+                }
+                .nav-bar a {
+                    padding: 8px 10px;
+                    letter-spacing: 1px;
+                }
+                .animals {
+                    height: 300px;
+                }
+                .exhibit {
+                    gap: 20px 12px;
+                    padding: 0 5% 48px;
+                }
+                .exhibit h2 {
+                    font-size: 1.1em;
+                }
+                .footer-text>p {
+                    box-sizing: border-box;
+                    font-size: 17px;
+                    padding: 0;
+                }
+            }
+        
+            /* 入住資訊：點圖示切換下方說明 */
+            .sign { padding-bottom: 20px; }
+            .sign button {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 120px;
+                padding: 12px 4px;
+                font: inherit;
+                letter-spacing: 2px;
+                color: inherit;
+                background: none;
+                border: none;
+                border-bottom: 2px solid transparent;
+                cursor: pointer;
+            }
+            .sign button span { margin-top: 10px; }
+            .sign button:hover img { transform: scale(1.15); }
+            .sign button[aria-pressed="true"] { border-bottom-color: #c98674; color: #a15d4a; }
+            .sign button:focus-visible { outline: 2px solid #a15d4a; outline-offset: 2px; }
+            .sign-text {
+                box-sizing: border-box;
+                width: 90%;
+                max-width: 820px;
+                margin: 0 auto;
+                padding: 18px 24px;
+                line-height: 1.8;
+                text-align: center;
+                border-radius: 16px;
+                background-color: #f8ece4;
+            }
+            @media (max-width: 768px) {
+                .sign button { width: 84px; letter-spacing: 1px; }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <a href="../index.html">
+                <img class="logo" src="./images/logo2.svg" alt="回到作品首頁"></a>
+            <h1>初禾月子中心<small>CHUHE POSTPARTUM CARE</small></h1>
+        </header>
+        <nav class="nav-bar">
+            <a href="#info">入住資訊</a>
+            <a href="#about">特色介紹</a>
+            <a href="#latest-news">最新消息</a>
+            <a href="#map">樓層地圖</a>
+            <a href="#exhibit">環境介紹</a>
+            <a href="#contact">聯絡我們</a>
+        </nav>
+        <main>
+            <img class="animals" src="./images/hero.jpg" alt="媽媽在明亮的房間抱著寶寶">
+        </main>
+        <div class="sign" id="info">
+            <button type="button" aria-controls="sign-text" aria-pressed="true" data-text="每日 10:00–17:00，採預約制，每個時段兩組家庭。">
+                <img src="./images/sign1.svg" alt="">
+                <span>參觀時間</span>
+            </button>
+            <button type="button" aria-controls="sign-text" aria-pressed="false" data-text="護理師全天輪班照顧。嬰兒室探視時間為下午 3 點至 4 點。">
+                <img src="./images/sign2.svg" alt="">
+                <span>寶寶照護</span>
+            </button>
+            <button type="button" aria-controls="sign-text" aria-pressed="false" data-text="依房型和入住天數計算，參觀時會提供完整的費用表。">
+                <img src="./images/sign3.svg" alt="">
+                <span>房型費用</span>
+            </button>
+            <button type="button" aria-controls="sign-text" aria-pressed="false" data-text="台北市示範區安心路 3 號。預約參觀時，可以先詢問停車位。">
+                <img src="./images/sign4.svg" alt="">
+                <span>交通指南</span>
+            </button>
+        </div>
+        <p class="sign-text" id="sign-text" role="status">每日 10:00–17:00，採預約制，每個時段兩組家庭。</p>
+        <h2 class="h1" id="about">入住特色</h2>
+        <div class="intelligence">
+            <div class="card" style="background-image: url('./images/1.jpg');">
+                <p class="card-text">媽媽專屬房間 好好休息、慢慢恢復</p>
+            </div>
+            <div class="card" style="background-image: url('./images/2.jpg');">
+                <p class="card-text">寶寶日夜照護 護理師全天輪班</p>
+            </div>
+            <div class="card" style="background-image: url('./images/3.jpg');">
+                <p class="card-text">每日現煮月子餐 依體質與飲食習慣調整</p>
+            </div>
+        </div>
+        <h2 class="h1" id="latest-news">最新消息</h2>
+        <div class="dynamic" tabindex="0">
+            <p>[參觀]12月起參觀採預約制，每時段兩組家庭</p>
+            <p>[課程]新生兒洗澡教學，每週二下午2點</p>
+            <p>[課程]親餵與擠奶姿勢練習，每週四上午10點</p>
+            <p>[公告]嬰兒室探視時間調整為下午3點至4點</p>
+            <p>[公告]訪客請配合量體溫、洗手並戴口罩</p>
+            <p>[餐點]新增素食月子餐，請於入住前三天告知</p>
+            <p>[課程]產後伸展班，請先詢問醫師再參加</p>
+            <p>[公告]3樓交誼廳每週一上午清潔消毒</p>
+            <p>[活動]爸爸包巾練習課，每週六上午10點</p>
+            <p>[公告]如有發燒或咳嗽症狀，請暫緩探視</p>
+            <p>[課程]寶寶哭鬧怎麼辦？護理師面對面討論</p>
+            <p>[人事]徵求產後護理師兩名，具新生兒照護經驗</p>
+            <p>[公告]房間整備時間為中午12點至下午3點</p>
+            <p>[活動]返家前照護總複習，每週日下午2點</p>
+        </div>
+        <h2 class="h1" id="map">樓層地圖</h2>
+        <img class="map" src="./images/map.svg" alt="3樓平面圖：媽媽房、嬰兒室、護理站、哺乳室、廚房、教室、伸展室與交誼廳">
+        <h2 class="h1" id="exhibit">環境介紹</h2>
+        <div class="exhibit">
+            <div>
+                <img src="./images/a1.jpg" alt="媽媽房">
+                <h2 class="h2">媽媽房</h2>
+            </div>
+            <div>
+                <img src="./images/a2.jpg" alt="嬰兒室">
+                <h2 class="h2">嬰兒室</h2>
+            </div>
+            <div>
+                <img src="./images/a3.jpg" alt="哺乳室">
+                <h2 class="h2">哺乳室</h2>
+            </div>
+            <div>
+                <img src="./images/a4.jpg" alt="月子餐廚房">
+                <h2 class="h2">月子餐廚房</h2>
+            </div>
+            <div>
+                <img src="./images/a5.jpg" alt="媽媽教室">
+                <h2 class="h2">媽媽教室</h2>
+            </div>
+            <div>
+                <img src="./images/a6.jpg" style="object-position: 50% 60%" alt="產後伸展室">
+                <h2 class="h2">產後伸展室</h2>
+            </div>
+            <div>
+                <img src="./images/a7.jpg" alt="會客交誼廳">
+                <h2 class="h2">會客交誼廳</h2>
+            </div>
+            <div>
+                <img src="./images/a8.jpg" style="object-position: 50% 12%" alt="護理站">
+                <h2 class="h2">護理站</h2>
+            </div>
+        </div>
+        <div class="footer" id="contact">
+            <div class="footer-text">
+                <p>地址:台北市示範區安心路 3 號<br>
+                    電話:(02)2345-6789<br>
+                    參觀時間:每日 10:00–17:00（採預約制）<br>
+                    信箱:hello@example.com</p>
+                <p class="note">本網站為前端練習作品，機構名稱、地址與內容皆為虛構，不提供實際醫療服務。</p>
+            </div>
+        </div>
+        <script>
+            // 入住資訊：點哪個圖示，就顯示哪一段說明
+            var signs = document.querySelectorAll('.sign button');
+            signs.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    signs.forEach(function(b) { b.setAttribute('aria-pressed', b === button); });
+                    document.getElementById('sign-text').textContent = button.dataset.text;
+                });
+            });
+
+            window.addEventListener('scroll', function() {
+                var map = document.querySelector('.map');
+                var mapPosition = map.getBoundingClientRect().top; 
+                var windowHeight = window.innerHeight; 
+                
+                if (mapPosition < windowHeight) {
+                    map.style.opacity = 1; 
+                }
+            });
+        </script>
+    </body>
+</html>

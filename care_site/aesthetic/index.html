@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SkinVerse 醫美診所</title>
+        <style>
+            *{
+                margin: 0;
+                padding:0;
+                box-sizing: border-box;
+            }
+            body{
+                background-color: #fff;
+                margin: 0; 
+                padding: 0;
+                display: flex;
+                flex-direction: column;
+                box-sizing: border-box;
+                font-family: "URW Chancery L", Arial, sans-serif;
+                text-align: left;
+                overflow-x: hidden;
+            }
+            a{
+                text-decoration: none;
+            }
+            img{
+                max-width: 100%;
+            }
+            .logo{
+            width: 80px;
+            }   
+            .main_nav {
+                display: flex;
+                font-size: 1.25rem;
+                list-style: none;
+                align-items: center;
+                justify-content: center;
+                background-color:rgb(58, 30, 35); 
+                justify-content: space-between;
+                color: #fff; 
+                padding: 10px 20px;
+                gap: 2em;
+            }
+            .main_nav a:hover{
+                color: #f3c6ae;
+            }
+            .cinema {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-color:rgb(58, 30, 35); 
+                width: 100%;
+                max-width: 100vw;
+                height: 60px;
+                padding: 0 20px;
+                overflow:hidden;
+            }
+            h1 {
+                display: flex;
+                font-weight: bolder; 
+                margin: 0;
+                color: #fff; 
+                font-size: 2.5rem;
+            }
+            .button{
+                color:#fff;
+            }
+            .movie_container{
+                width: 100vw;
+                height: 60vh;
+                overflow: hidden;
+                margin: 0;
+                padding: 0;
+            }
+            .movie_container img{
+                width: 100%;
+                height: auto;
+                object-fit: cover; 
+                display: block;
+            }
+            .text{
+                text-align: center;
+                background-color: #fbeee8; 
+                border-radius: 50px;  
+                font-size: 1.5rem; 
+                color: #000; 
+                border: 2px solid #e6b7a4; 
+                margin-bottom: 50px; 
+                padding: 20px 40px;
+                letter-spacing: 10px;
+            }
+            form {
+                margin-left: 20px;
+            }
+            form input[type="date"] {
+                box-sizing: border-box; 
+                width: 100%; 
+                padding: 10px;
+                margin-bottom: 15px;
+                font-size: 1rem;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+                display: block;
+            }
+            button[type="submit"] {
+                background-color: #a5666a;
+                color: white;
+                font-size: 18px;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                margin-top: 10px;
+            }
+            button[type="submit"]:hover {
+                background-color: #6a3a40;
+            }
+            .content_container {
+                display: flex; 
+                justify-content: space-between; 
+                align-items: stretch;
+                gap: 20px;
+                flex-wrap: wrap; 
+                margin-bottom: 20px; 
+            }
+            form {
+                flex: 1;
+                padding: 20px; 
+                border-radius: 8px; 
+                box-shadow: 0 4px 6px black; 
+            }
+            form label {
+                display: block;  
+                margin-bottom: 10px; 
+                font-size: 1.1rem;  
+            }
+            form select, form input {
+                width: 100%; 
+                padding: 10px; 
+                margin-bottom: 20px;
+                font-size: 1rem;  
+                border-radius: 5px;  
+                border: 1px solid #ccc;  
+            }
+            .movie_yt {
+                flex: 2; 
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                border-radius: 8px;
+                padding: 20px;
+                min-height: 500px;
+            }
+            .movie_yt img {
+                width: 100%; 
+                height: auto; 
+                margin-bottom: 20px;
+            }
+            .hot {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr); 
+                gap: 20px; 
+                padding: 20px;
+                margin-top: 20px; 
+            }
+            .hot img {
+                width: 100%;              
+                aspect-ratio: 3 / 4; 
+                border-radius: 5px;        
+                box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1); 
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+            .hot img:hover{
+                transform: scale(1.03); 
+            }
+            .hot-text{
+                text-align: center;
+                background-color: #fbeee8; 
+                border-radius: 50px;  
+                font-size: 1.5rem; 
+                color: #000; 
+                border: 2px solid #e6b7a4; 
+                padding: 20px 40px;
+                width: 25%;
+                margin-bottom: 0px;
+                margin-left: 20px;
+                letter-spacing: 10px;
+            }
+            .hot div {
+                text-align: center;
+            }
+            .hot p {
+                margin-top: 10px; 
+            }
+            footer {
+                background-color: rgb(58, 30, 35); 
+                color: #fff; 
+                padding: 20px 0; 
+                font-family: Arial, sans-serif; 
+            }
+            .footer-container {
+                display: flex;
+                justify-content: space-around; 
+                padding: 20px;
+                flex-wrap: wrap; 
+            }
+            .footer-column {
+                flex: 1; 
+                min-width: 100px;
+                padding: 10px;
+            }
+            .footer-column h4 {
+                font-size: 1.2rem;
+                margin-bottom: 15px; 
+                text-align: center; 
+            }
+            .footer-column ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                text-align: center;
+            }
+            .footer-column ul li {
+                margin-bottom: 10px; 
+            }
+            .footer-column ul li a {
+                color: #fff; 
+                text-decoration: none;
+                font-size: 1rem;
+            }
+            .footer-column ul li a:hover {
+                color: #f3c6ae; 
+            }
+            .footer-p{
+                text-align: center;
+                border-top: 1px solid #fff; 
+                padding: 20px;
+                margin-top: 20px;
+                font-size: 0.9rem;
+                min-height: 60px;
+                width: 100vw;
+            }
+            .slides {
+                position: relative;
+                width: 100%;
+                aspect-ratio: 16/10.4;
+                margin-bottom: 20px;
+                overflow: hidden;
+                background-color: rgb(106, 58, 64);
+            }
+            .slides figure {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                flex-direction: column;
+                opacity: 0;
+                animation: slide 16s infinite;
+            }
+            .slides figure:nth-child(1) { animation-delay: -0.5s; }
+            .slides figure:nth-child(2) { animation-delay: 3.5s; }
+            .slides figure:nth-child(3) { animation-delay: 7.5s; }
+            .slides figure:nth-child(4) { animation-delay: 11.5s; }
+            .movie_yt .slides img {
+                flex: 1;
+                min-height: 0;
+                margin: 0;
+                width: 100%;
+                object-fit: cover;
+            }
+            .slides figcaption {
+                padding: 11px;
+                font-size: 1.15rem;
+                letter-spacing: 2px;
+                color: #fff;
+            }
+            @keyframes slide {
+                0% { opacity: 0; }
+                3%, 25% { opacity: 1; }
+                28%, 100% { opacity: 0; }
+            }
+            .flip {
+                perspective: 1000px;
+                aspect-ratio: 3 / 4;
+                cursor: pointer;
+            }
+            .flip-inner {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                transition: transform 0.6s ease;
+                transform-style: preserve-3d;
+            }
+            .flip:hover .flip-inner,
+            .flip:focus .flip-inner {
+                transform: rotateY(180deg);
+            }
+            .flip-front,
+            .flip-back {
+                position: absolute;
+                inset: 0;
+                height: 100%;
+                border-radius: 5px;
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
+            }
+            .flip-front {
+                overflow: hidden;
+            }
+            .hot .flip-front img {
+                height: 100%;
+                display: block;
+            }
+            .hot .flip-front img:hover {
+                transform: none;
+            }
+            .banner {
+                position: relative;
+                height: 100%;
+                min-height: 360px;
+                overflow: hidden;
+                background: linear-gradient(115deg, #c3c9c9 0%, #eef1f0 35%, #cdd3d2 60%, #dfe4e2 100%);
+            }
+            .banner-text {
+                position: absolute;
+                z-index: 1;
+                left: 6%;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            .banner-title {
+                padding-bottom: 12px;
+                border-bottom: 2px solid rgb(58, 30, 35);
+                font-family: "Noto Serif TC", "PMingLiU", serif;
+                font-size: clamp(2rem, 5.2vw, 4.6rem);
+                font-weight: bold;
+                letter-spacing: 6px;
+                color: rgb(58, 30, 35);
+            }
+            .banner-tags span {
+                display: inline-block;
+                margin: 18px 14px 18px 0;
+                padding: 6px 18px;
+                font-size: clamp(1rem, 2vw, 1.8rem);
+                letter-spacing: 3px;
+                color: #fff;
+                background-color: #8c4f5d;
+            }
+            .movie_container .banner-vials {
+                width: clamp(180px, 26vw, 380px);
+                border-radius: 5px;
+            }
+            .movie_container .banner-model {
+                position: absolute;
+                right: 6%;
+                top: 0;
+                width: 48%;
+                height: 100%;
+                object-fit: cover;
+                object-position: 50% 15%;
+                -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 82%, transparent);
+                mask-image: linear-gradient(to right, transparent, #000 22%, #000 82%, transparent);
+            }
+            .banner-side {
+                position: absolute;
+                right: 3%;
+                top: 14%;
+                width: 1em;
+                line-height: 1.35;
+                word-break: break-all; /* 一行一個字，不靠字型的直排資料 */
+                font-family: "BiauKai", "DFKai-SB", "標楷體", serif;
+                font-size: clamp(1.2rem, 2.4vw, 2rem);
+                letter-spacing: 0;
+                color: rgb(58, 30, 35);
+            }
+            .banner-side span {
+                display: block;
+                margin-bottom: 0.8em;
+            }
+            .flip-back {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: 16px;
+                color: #fff;
+                background-color: rgb(58, 30, 35);
+                transform: rotateY(180deg);
+            }
+            .flip-back h3 {
+                color: #f3c6ae;
+                font-size: 1.3rem;
+                margin-bottom: 6px;
+            }
+            .flip-back p {
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+            .flip-back b {
+                display: block;
+                color: #f3c6ae;
+            }
+            /* 質感調整：排列不變，只調整字體、留白、配色 */
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+                color: #3a2a2a;
+                background-color: #fffaf7;
+            }
+            .cinema {
+                height: 96px;
+                padding: 0 5%;
+                gap: 16px;
+                background-color: #fffaf7;
+            }
+            .cinema nav {
+                margin-left: auto;
+            }
+            .logo {
+                width: 62px;
+                display: block;
+            }
+            h1 {
+                display: block;
+                font-family: Georgia, "Times New Roman", serif;
+                font-size: 2rem;
+                font-weight: normal;
+                letter-spacing: 3px;
+                line-height: 1.1;
+                color: rgb(58, 30, 35);
+            }
+            h1 small {
+                display: block;
+                margin-top: 5px;
+                font-size: 0.68rem;
+                letter-spacing: 4px;
+                color: #8f6245;
+            }
+            .main_nav {
+                padding: 0;
+                gap: 2.4em;
+                font-size: 1.05rem;
+                letter-spacing: 3px;
+                background-color: transparent;
+            }
+            .button {
+                color: rgb(58, 30, 35);
+                transition: color 0.3s ease;
+            }
+            .main_nav a:hover {
+                color: #a5666a;
+            }
+            .movie_container {
+                height: 68vh;
+            }
+            .banner-title {
+                border-bottom: 1px solid #b98a6a;
+            }
+            .banner-tags span {
+                border-radius: 30px;
+                font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+            }
+            .movie_container .banner-vials {
+                border-radius: 14px;
+                filter: sepia(0.35);
+                box-shadow: 0 12px 28px rgba(58, 30, 35, 0.2);
+            }
+            .content_container {
+                gap: 48px;
+                margin: 0;
+                padding: 72px 5%;
+            }
+            form {
+                margin-left: 0;
+                padding: 32px;
+                border-radius: 16px;
+                background-color: #fff;
+                box-shadow: 0 12px 36px rgba(58, 30, 35, 0.1);
+            }
+            form label {
+                font-size: 1rem;
+                color: #77565a;
+            }
+            form select, form input, form input[type="date"] {
+                padding: 12px;
+                font-family: inherit;
+                color: #3a2a2a;
+                background-color: #fffaf7;
+                border: 1px solid #e8d5cc;
+                border-radius: 8px;
+            }
+            button[type="submit"] {
+                width: 100%;
+                padding: 14px;
+                font-family: inherit;
+                letter-spacing: 6px;
+                border-radius: 30px;
+                background-color: #8c4f5d;
+            }
+            .text, .hot-text {
+                padding: 0 0 14px;
+                margin-bottom: 30px;
+                font-family: "Noto Serif TC", "PMingLiU", serif;
+                font-size: 1.8rem;
+                font-weight: bold;
+                letter-spacing: 6px;
+                color: rgb(58, 30, 35);
+                background: linear-gradient(#b98a6a, #b98a6a) center bottom / 48px 2px no-repeat;
+                border: none;
+                border-radius: 0;
+            }
+            .hot-text {
+                width: auto;
+                margin: 0;
+                padding-top: 64px;
+            }
+            .movie_yt {
+                padding: 0;
+            }
+            .movie_yt h2 {
+                font-family: "Noto Serif TC", "PMingLiU", serif;
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+            }
+            .slides, .flip-front, .flip-back {
+                border-radius: 14px;
+            }
+            .hot {
+                gap: 30px 24px;
+                margin-top: 16px;
+                padding: 20px 5% 80px;
+                background-color: transparent;
+            }
+            .hot .flip-front img {
+                border-radius: 0;
+            }
+            .hot .flip-front img[src$=".jpg"] {
+                filter: brightness(1.03);
+            }
+            .hot p.name {
+                margin-top: 18px;
+                font-family: "Noto Serif TC", "PMingLiU", serif;
+                font-size: 1.3rem;
+                font-weight: bold;
+                letter-spacing: 3px;
+                color: rgb(58, 30, 35);
+            }
+            .hot p.time {
+                margin-top: 4px;
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+                color: #8f6f68;
+            }
+            .flip-back {
+                background-color: #6a3a40;
+            }
+            .flip-back h3 {
+                font-family: "Noto Serif TC", "PMingLiU", serif;
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
+            footer {
+                font-family: inherit;
+            }
+            .footer-column h4 {
+                letter-spacing: 2px;
+                color: #f3c6ae;
+            }
+            .footer-p {
+                width: 100%;
+                line-height: 1.8;
+                border-top-color: rgba(255, 255, 255, 0.25);
+            }
+            .form-message {
+                margin-top: 15px;
+                color: #8c4f5d;
+                line-height: 1.6;
+            }
+            .movie_container {
+                width: 100%;
+            }
+            @media (max-width: 1023px) {
+                .flip-back {
+                    padding: 8px;
+                }
+                .flip-back h3 {
+                    font-size: 1.05rem;
+                }
+                .hot .flip-back p {
+                    font-size: 0.8rem;
+                    margin-top: 6px;
+                }
+            }
+            @media (max-width: 768px) {
+                .cinema {
+                    height: auto;
+                    flex-wrap: wrap;
+                    padding: 10px;
+                }
+                h1 {
+                    font-size: 1.8rem;
+                }
+                .main_nav {
+                    font-size: 1rem;
+                    gap: 1.5em;
+                }
+                .movie_container {
+                    height: auto;
+                }
+                .content_container {
+                    flex-direction: column;
+                }
+                form {
+                    margin: 0;
+                    padding: 24px;
+                }
+                .cinema nav {
+                    width: 100%;
+                    margin: 0;
+                }
+                .main_nav {
+                    justify-content: center;
+                }
+                .content_container {
+                    padding: 40px 5%;
+                }
+                .movie_yt {
+                    min-height: 0;
+                }
+                .text, .hot-text {
+                    font-size: 1.5rem;
+                }
+                .hot-text {
+                    padding-top: 24px;
+                }
+                .hot {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 14px;
+                }
+                .flip-back {
+                    padding: 8px;
+                }
+                .flip-back h3 {
+                    font-size: 1.05rem;
+                }
+                .hot .flip-back p {
+                    font-size: 0.8rem;
+                    margin-top: 6px;
+                }
+                .banner {
+                    height: 360px;
+                }
+                .banner-title {
+                    letter-spacing: 1px;
+                    font-size: 1.35rem;
+                }
+                .banner-tags span {
+                    margin-right: 4px;
+                    padding: 4px 6px;
+                    font-size: 0.85rem;
+                    letter-spacing: 1px;
+                }
+                .banner-side {
+                    display: none;
+                }
+                .movie_container .banner-vials {
+                    width: 130px;
+                }
+                .movie_container .banner-model {
+                    right: 0;
+                    width: 62%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="cinema">
+                <a href="../index.html">
+                    <img class="logo" src="./images/logo1.svg" alt="回到作品首頁">
+                </a>
+                <h1>SkinVerse<small>AESTHETIC CLINIC</small></h1>
+            <nav>
+                <ul class="main_nav">
+                    <li><a class="button" href="#booking">預約</a></li>
+                    <li><a class="button" href="#flow">流程</a></li>
+                    <li><a class="button" href="#treatments">療程</a></li>
+                    <li><a class="button" href="#contact">交通</a></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="movie_container">
+            <div class="banner">
+                <div class="banner-text">
+                    <p class="banner-title">醫師親自評估</p>
+                    <p class="banner-tags"><span>針劑</span><span>雷射</span><span>保養</span></p>
+                    <img class="banner-vials" src="./images/vials.jpg" alt="沒有標示品牌的玻璃藥瓶">
+                </div>
+                <img class="banner-model" src="./images/hero.jpg" alt="女性臉部特寫">
+                <p class="banner-side"><span>先諮詢</span><span>再決定</span></p>
+            </div>
+        </div>
+        <div class="content_container">
+            <form name="booking" id="booking">
+                <div class="text">立即預約</div>
+                <label for="branch">院區：</label>
+                <select name="branch" id="branch">
+                    <option value="1">台北信義院區</option>
+                    <option value="2">台北中山院區</option>
+                    <option value="3">新竹竹北院區</option>
+                    <option value="4">台中西屯院區</option>
+                </select><br>
+                <label for="treatment">療程：</label>
+                <select name="treatment" id="treatment">
+                    <option value="1">肉毒桿菌</option>
+                    <option value="2">玻尿酸</option>
+                    <option value="3">膠原增生針</option>
+                    <option value="4">水光針</option>
+                    <option value="5">皮秒雷射</option>
+                    <option value="6">除毛雷射</option>
+                    <option value="7">水飛梭</option>
+                    <option value="8">膚況檢測</option>
+                </select><br>
+                <label for="date">日期：</label>
+                <input name="date" id="date" type="date" required> <br>
+                <label for="time">時間：</label>
+                <select name="time" id="time">
+                    <option value="1">10:00</option>
+                    <option value="2">11:00</option>
+                    <option value="3">13:30</option>
+                    <option value="4">14:30</option>
+                    <option value="5">15:30</option>
+                    <option value="6">16:30</option>
+                    <option value="7">18:00</option>
+                    <option value="8">19:00</option>
+                    <option value="9">20:00</option>
+                </select>
+                <label for="visit">看診類型：</label>
+                <select name="visit" id="visit">
+                    <option value="1">初診諮詢</option>
+                    <option value="2">複診</option>
+                    <option value="3">術後回診</option>
+                    <option value="4">療程課程</option>
+                </select>
+                <label for="people">人數：</label>
+                <select name="people" id="people">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+                    <button type="submit">提交</button>
+                    <p class="form-message" role="status"></p>
+            </form>
+            <div class="movie_yt" id="flow">
+                <div class="text">看診流程介紹</div>
+                <div class="slides">
+                    <figure>
+                        <img src="./images/f1.jpg" alt="線上預約">
+                        <figcaption>1. 線上預約</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="./images/f2.jpg" style="object-position: 50% 25%" alt="醫師諮詢">
+                        <figcaption>2. 醫師諮詢</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="./images/f3.jpg" style="object-position: 50% 40%" alt="進行療程">
+                        <figcaption>3. 進行療程</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="./images/f4.jpg" style="object-position: 50% 22%" alt="術後保養">
+                        <figcaption>4. 術後保養</figcaption>
+                    </figure>
+                </div>
+                <h2>第一次來，先跟醫師聊聊你的膚況</h2>
+            </div>
+        </div>
+        <div class="hot-text" id="treatments">療程項目</div>
+        <div class="hot">
+            <div>
+                <div class="flip" tabindex="0">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <img src="./images/t1.jpg" style="object-position: 50% 100%; transform: scale(2); transform-origin: 38% 84%; filter: brightness(1.16) sepia(0.06)" alt="肉毒桿菌" loading="lazy">
+                        </div>
+                        <div class="flip-back">
+                            <h3>肉毒桿菌</h3>
+                            <p><b>適合</b>動態皺紋、咀嚼肌放鬆</p>
+                            <p><b>時間</b>約15分鐘</p>
+                            <p><b>注意</b>懷孕或哺乳中不建議施打，可能短暫瘀青</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="name">肉毒桿菌</p>
+                <p class="time">約15分鐘</p>
+            </div>
+            <div>
+                <div class="flip" tabindex="0">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <img src="./images/t2.jpg" style="object-position: 50% 50%" alt="玻尿酸" loading="lazy">
+                        </div>
+                        <div class="flip-back">
+                            <h3>玻尿酸</h3>
+                            <p><b>適合</b>補充凹陷、調整輪廓</p>
+                            <p><b>時間</b>約30分鐘</p>
+                            <p><b>注意</b>若劇痛或視力改變，請立刻就醫</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="name">玻尿酸</p>
+                <p class="time">約30分鐘</p>
+            </div>
+            <div>
+                <div class="flip" tabindex="0">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <img src="./images/t3.jpg" style="object-position: 50% 50%; filter: brightness(0.97)" alt="膠原增生針" loading="lazy">
+                        </div>
+                        <div class="flip-back">
+                            <h3>膠原增生針</h3>
+                            <p><b>適合</b>臉頰凹陷、皮膚鬆弛</p>
+                            <p><b>時間</b>約30分鐘</p>
+                            <p><b>注意</b>變化需要數週，可能出現小硬塊</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="name">膠原增生針</p>
+                <p class="time">約30分鐘</p>
+            </div>
+            <div>
+                <div class="flip" tabindex="0">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <img src="./images/t4.jpg" style="object-position: 50% 50%; filter: brightness(0.96)" alt="水光針" loading="lazy">
+                        </div>
+                        <div class="flip-back">
+                            <h3>水光針</h3>
+                            <p><b>適合</b>乾燥、細紋</p>
+                            <p><b>時間</b>約30分鐘</p>
+                            <p><b>注意</b>施打後可能短暫泛紅或有小針點</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="name">水光針</p>
+                <p class="time">約30分鐘</p>
+            </div>
+            <div>
+                <div class="flip" tabindex="0">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <img src="./images/t5.jpg" style="object-position: 44% 50%; filter: brightness(1.12) saturate(0.85)" alt="皮秒雷射" loading="lazy">
+                        </div>
+                        <div class="flip-back">
+                            <h3>皮秒雷射</h3>
+                            <p><b>適合</b>斑點、刺青淡化</p>
+                            <p><b>時間</b>約30分鐘</p>
+                            <p><b>注意</b>可能反黑，術後要加強防曬</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="name">皮秒雷射</p>
+                <p class="time">約30分鐘</p>
+            </div>
+            <div>
+                <div class="flip" tabindex="0">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <img src="./images/t6.jpg" style="object-position: 50% 50%; filter: brightness(0.93)" alt="除毛雷射" loading="lazy">
+                        </div>
+                        <div class="flip-back">
+                            <h3>除毛雷射</h3>
+                            <p><b>適合</b>想減少手腳或腋下毛髮</p>
+                            <p><b>時間</b>約30分鐘</p>
+                            <p><b>注意</b>需要多次，療程前請勿拔毛</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="name">除毛雷射</p>
+                <p class="time">約30分鐘</p>
+            </div>
+            <div>
+                <div class="flip" tabindex="0">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <img src="./images/t7.jpg" style="object-position: 50% 40%; filter: brightness(1.1) saturate(0.85)" alt="水飛梭" loading="lazy">
+                        </div>
+                        <div class="flip-back">
+                            <h3>水飛梭</h3>
+                            <p><b>適合</b>粉刺、出油</p>
+                            <p><b>時間</b>約45分鐘</p>
+                            <p><b>注意</b>術後可能短暫泛紅</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="name">水飛梭</p>
+                <p class="time">約45分鐘</p>
+            </div>
+            <div>
+                <div class="flip" tabindex="0">
+                    <div class="flip-inner">
+                        <div class="flip-front">
+                            <img src="./images/t8.jpg" style="object-position: 38% 50%" alt="膚況檢測" loading="lazy">
+                        </div>
+                        <div class="flip-back">
+                            <h3>膚況檢測</h3>
+                            <p><b>適合</b>第一次來、不知道做什麼</p>
+                            <p><b>時間</b>約15分鐘</p>
+                            <p><b>注意</b>當天盡量不要上妝</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="name">膚況檢測</p>
+                <p class="time">約15分鐘</p>
+            </div>
+        </div>
+        <footer id="contact">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>關於我們</h4>
+                    <ul>
+                        <li><a href="#treatments">療程項目</a></li>
+                        <li><a href="#flow">看診流程</a></li>
+                        <li><a href="#booking">線上預約</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>就診須知</h4>
+                    <ul>
+                        <li>初診請帶健保卡或身分證</li>
+                        <li>懷孕或服藥請先告知</li>
+                        <li>療程後請加強防曬</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>門診時間</h4>
+                    <ul>
+                        <li>週一至週五 10:00–21:00</li>
+                        <li>週六 10:00–17:00</li>
+                        <li>週日休診</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>交通資訊</h4>
+                    <ul>
+                        <li>台北市示範區美好路 1 號</li>
+                        <li>電話 (02) 2345-6789</li>
+                        <li>附近有停車場</li>
+                    </ul>
+                </div>
+                <div class="footer-p">
+                    <p>本網站為前端練習作品，機構名稱、地址與內容皆為虛構，不提供實際醫療服務。<br>療程時間僅為示範，實際效果與風險因人而異，請由醫師評估。</p>
+                </div>
+            </div>
+        </footer>
+        <script>
+            var form = document.getElementById('booking');
+            var today = new Date();
+            today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+            form.date.min = today.toISOString().slice(0, 10);
+
+            // 依門診時間限制可以預約的日期與時段，和頁尾的「門診時間」一致
+            // 週一至週五 10:00–21:00、週六 10:00–17:00、週日休診
+            var message = document.querySelector('.form-message');
+            function updateTimes() {
+                var day = form.date.value ? new Date(form.date.value + 'T00:00').getDay() : -1;
+                var isToday = form.date.value === form.date.min;
+                var now = new Date().toTimeString().slice(0, 5);
+                var options = Array.from(form.time.options);
+                options.forEach(function(option) {
+                    option.disabled = day === 0 || (day === 6 && option.text >= '17:00') || (isToday && option.text <= now);
+                });
+                var open = options.filter(function(option) { return !option.disabled; });
+                if (open.length && form.time.selectedOptions[0].disabled) form.time.value = open[0].value;
+
+                var problem = '';
+                if (day === 0) problem = '週日休診，請選擇其他日期。';
+                else if (!open.length) problem = '今天已經沒有可預約的時段，請選擇其他日期。';
+                form.date.setCustomValidity(problem);
+                message.textContent = problem || (day === 6 ? '週六門診到 17:00，只列出可預約的時段。' : '');
+            }
+            form.date.addEventListener('change', updateTimes);
+
+            // 練習作品：只顯示結果，不會送出資料
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                var treatment = form.treatment.options[form.treatment.selectedIndex].text;
+                var time = form.time.options[form.time.selectedIndex].text;
+                message.textContent =
+                    '已選擇 ' + form.date.value + ' ' + time + ' 的「' + treatment + '」。這是示範表單，不會真的送出預約。';
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>身心健康誌</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: "BiauKai", "標楷體", "LiSong Pro", serif;
+                overflow-x: hidden;
+            }
+            .logo{
+                width: 80px;
+                display: inline-block; 
+                } 
+            .caption{
+                background-color: #f6f1ea; 
+                padding: 20px;
+                margin: 0;
+                border-bottom: 2px solid #ccc;
+                display: flex; 
+                align-items: center; 
+            }
+            .caption .text{
+                text-align: left;
+                color:#452833;
+                margin: 0;
+                font-size: 28px; 
+                flex-grow: 1; 
+            }
+            .breaking-news {
+                display: flex;
+                align-items: center;
+                background-color:white;
+                color: black;
+                font-weight: bold;
+                font-size: 25px;
+                padding: 0px;
+                overflow: hidden;
+            }
+            .breaking-news .label {
+                background-color: #c9785a;
+                font-size: 30px;
+                color: white;
+                width: 150px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 10px;
+            }
+            .breaking-news .marquee {
+                flex-grow: 1;
+                overflow: hidden;
+                white-space: nowrap;
+                position: relative;
+            }
+            .breaking-news .marquee div {
+                display: inline-block;
+                animation: marquee 20s linear infinite;
+                padding-left: 100%;
+            }
+            @keyframes marquee {
+                0% {
+                transform: translateX(0);
+                }
+                100% {
+                transform: translateX(-100%);
+                }
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap; 
+                justify-content: space-evenly; 
+                background-color: white;
+                border-top: 2px solid #ccc;
+                border-bottom: 2px solid #ccc;
+                padding: 10px 20px;
+            }
+            
+            nav a {
+                text-decoration: none;
+                color: #333;
+                font-size: 30px;
+                padding: 5px 10px;
+                flex: 1 0 auto; 
+                text-align: center;
+            }
+            
+            nav a.active {
+                font-weight: bold;
+                text-decoration: underline;
+            }
+            .foucus{ 
+                padding: 20px 50px 20px 50px;
+                text-align: left;
+            }
+            .summary {
+                font-size: 50px;
+                font-weight: bold;
+                margin-bottom: 10px;
+                margin-left: 20px;
+            }
+            .date {
+                font-size: 25px;
+                color: #666;
+                margin-top: 10px;
+                margin-left: 35px;
+            }
+            .news1 {
+                width: 100%;
+                margin: 0 auto;
+                display: grid;
+                gap: 20px; 
+            }
+            .news-item {
+                display: flex;
+                flex-direction: row; 
+                align-items: flex-start; 
+                gap: 20px; 
+                margin-bottom: 30px; 
+                padding-left: 20px;
+            }
+            .news-item1 {
+                display: flex;
+                flex-direction: row-reverse; 
+                align-items: flex-start;
+                gap: 20px;
+                margin-bottom: 20px;
+                padding-right: 20px
+            }
+            .news-item img,
+            .news-item1 img,
+            .smallnews img{
+                width: 40%; 
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+            .news-item img:hover,
+            .news-item1 img:hover,
+            .smallnews img:hover{
+                transform: scale(1.02); 
+            }
+            .headline {
+                font-size: 30px;
+                font-weight: bold;
+                margin-bottom: 10px;
+                color: #222;
+                line-height: 1.4;
+            }
+            .headline::after {
+                content: "";
+                display: block;
+                height: 2px;
+                background-color: black;
+                margin-top: 5px;
+            }
+            p {
+                font-size: 20px;
+                color: #555;
+                margin: 0;
+                line-height: 1.8;
+            }
+            .news2 {
+                display: flex;
+                justify-content: space-between; 
+                gap: 20px; 
+                margin: 20px auto; 
+                width: 90%; 
+            }
+            .left{
+                width: 60%; 
+            }
+            .right{
+                width: 35%
+            }
+            .smallnews {
+                display: flex;
+                align-items: center;
+                gap: 10px; 
+                margin-bottom: 15px;
+                padding: 0 10px;
+                transition: transform 0.3s ease;
+            }
+            .smallnews:hover {
+                transform: scale(1.05);
+            }
+            .smallnews img {
+                width: 200px; 
+                height: auto;
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+            .smallnews:hover img {
+                transform: scale(1.05);
+            }
+            .smallnews p {
+                font-size: 25px; 
+                margin: 0;
+                line-height: 1.5;
+                color: black;
+                font-weight: bold;
+                transition: color 0.3s ease, font-size 0.3s ease;
+            }
+            .right{
+                background-color: #f5f5f5;
+                padding: 10px; 
+                border: 1px solid #ccc; 
+                font-size: 18px; 
+            }
+            .right  h2 {
+                font-size: 30px;
+                margin-bottom: 5px; 
+            }
+            .right ul {
+                padding: 0;
+                list-style: none;
+                transition: transform 0.3s ease;
+            }
+            .right ul :hover{
+                transform: scale(1.05);
+            }
+            .right li {
+                font-size: 20px; 
+                margin-bottom: 40px; 
+            }
+            .more-news {
+                text-align: center;
+                margin: 20px 0;
+                color: #22364d;
+                font-size: 30px;
+            }
+            .recommend-button {
+                background-color: #3f5f82;
+                color: white;
+                font-size: 25px;
+                font-weight: bold;
+                border: none;
+                border-radius: 10px;
+                padding: 10px 30px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            .recommend-button:hover {
+                background-color: #22364d;
+                transform: scale(1.05);
+            }
+            .global-news {
+                padding: 20px;
+                background-color: #f9f9f9;
+                text-align: center;
+            }
+            .Global {
+                font-size: 50px;
+                font-weight: bold;
+                margin-bottom: 10px;
+                margin-left: 20px;
+                text-align: left;
+            }
+            .video-section {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+                justify-content: center;
+            }
+            .main-video {
+                flex: 0 1 100%;
+                max-width: 100%;
+                align-self: left;
+            }
+            .main-video iframe {
+                width: 100%;
+                max-width: 800px;
+                height: 450px;
+                margin-bottom: 10px;
+                border: none;
+            }
+            .main-video p {
+                font-size: 30px;
+                font-weight: bold;
+                color: #222;
+            }
+            .side-videos {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+                justify-content: center;
+            }
+            .video-item {
+                flex: 0 1 calc(25% - 20px);
+                display: flex;
+                flex-direction: column;
+                align-items: right;
+                gap: 10px;
+            }
+            .video-item iframe {
+                width: 100%;
+                aspect-ratio: 16/9;
+                border: none;
+            }
+            .video-item p {
+                font-size: 20px;
+                text-align: center;
+                color: #222;
+                font-weight: bold;
+            }
+            .footer{
+                text-align: center;
+                border-top: 3px solid black;
+                padding: 20px;
+                margin-top: 20px;
+                min-height: 60px;
+                width: 100vw;
+            }
+            .footer p{
+                font-weight: bold;
+                color: black;
+                font-size: 25px;
+            }
+            /* 重新設計：排列不變，只調整字體、留白、配色 */
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+                color: #22364d;
+                background-color: #fffdfa;
+            }
+            .caption {
+                padding: 24px 5%;
+                gap: 18px;
+                border-bottom: none;
+            }
+            .caption .logo {
+                width: 68px;
+                display: block;
+            }
+            .caption h1, .summary, .Global, .headline, .right h2, .more-news h2 {
+                font-family: "Noto Serif TC", "PMingLiU", serif;
+                color: #22364d;
+            }
+            .caption h1 {
+                margin: 0;
+                font-size: 34px;
+                letter-spacing: 3px;
+                line-height: 1.3;
+            }
+            .caption h1 small {
+                display: block;
+                font-family: Georgia, serif;
+                font-size: 15px;
+                font-weight: normal;
+                letter-spacing: 4px;
+                color: #a85c40;
+            }
+            .breaking-news {
+                font-size: 17px;
+                font-weight: normal;
+                color: #f6f1ea;
+                background-color: #22364d;
+            }
+            .breaking-news .label {
+                flex-shrink: 0;
+                box-sizing: border-box;
+                width: 110px;
+                font-size: 18px;
+                letter-spacing: 3px;
+                background-color: #a85c40;
+            }
+            nav {
+                padding: 6px 5%;
+                border-top: none;
+                border-bottom: 1px solid #e6ddd1;
+                background-color: #fffdfa;
+            }
+            nav a {
+                font-size: 18px;
+                letter-spacing: 3px;
+                padding: 12px 10px;
+                color: #4d5f73;
+                transition: color 0.3s ease;
+            }
+            nav a:hover {
+                color: #a85c40;
+            }
+            nav a.active {
+                color: #a85c40;
+                text-decoration: none;
+            }
+            .focus {
+                padding: 56px 5% 32px;
+            }
+            .summary, .Global {
+                font-size: 36px;
+                letter-spacing: 3px;
+                margin: 0;
+            }
+            .date {
+                font-size: 17px;
+                margin: 8px 0 0;
+                color: #6a7685;
+            }
+            .news1 {
+                box-sizing: border-box;
+                padding: 0 5%;
+                gap: 44px;
+            }
+            .news-item, .news-item1 {
+                align-items: center;
+                gap: 44px;
+                margin: 0;
+                padding: 0;
+            }
+            .news-item > div, .news-item1 > div {
+                flex: 1;
+            }
+            .news-item img, .news-item1 img {
+                width: 46%;
+                aspect-ratio: 16 / 9;
+                border-radius: 14px;
+                box-shadow: 0 10px 28px rgba(34, 54, 77, 0.14);
+            }
+            .headline {
+                font-size: 27px;
+                line-height: 1.5;
+                margin-bottom: 14px;
+            }
+            .headline::after {
+                width: 48px;
+                height: 3px;
+                margin-top: 14px;
+                background-color: #c9785a;
+            }
+            p {
+                font-size: 17px;
+                line-height: 1.9;
+                color: #4d5f73;
+            }
+            .news2 {
+                margin: 72px auto;
+                gap: 44px;
+            }
+            .left {
+                width: 58%;
+            }
+            .right {
+                width: 38%;
+                box-sizing: border-box;
+                padding: 28px 30px;
+                border: none;
+                border-radius: 14px;
+                background-color: #f6f1ea;
+            }
+            .right h2 {
+                font-size: 26px;
+                margin: 0 0 8px;
+            }
+            .right ul {
+                margin: 0;
+            }
+            .right ul :hover {
+                transform: none;
+            }
+            .right li {
+                margin: 0;
+                padding: 13px 0;
+                font-size: 17px;
+                line-height: 1.6;
+                border-bottom: 1px solid #e2d8ca;
+            }
+            .right li:last-child {
+                border-bottom: none;
+            }
+            .smallnews {
+                gap: 24px;
+                margin-bottom: 24px;
+                padding: 0;
+            }
+            .smallnews:hover {
+                transform: none;
+            }
+            .smallnews img {
+                width: 190px;
+                aspect-ratio: 3 / 2;
+                border-radius: 10px;
+                box-shadow: none;
+            }
+            .smallnews p {
+                font-size: 20px;
+                line-height: 1.6;
+                color: #22364d;
+            }
+            .more-news {
+                margin: 0;
+                padding: 0 5% 64px;
+            }
+            .more-news h2 {
+                font-size: 28px;
+                margin: 0 0 20px;
+            }
+            .recommend-button {
+                font-family: inherit;
+                font-size: 18px;
+                letter-spacing: 3px;
+                padding: 14px 38px;
+                border-radius: 30px;
+            }
+            .global-news {
+                padding: 60px 5%;
+                background-color: #e9eef4;
+            }
+            .Global {
+                margin-bottom: 28px;
+            }
+            .main-video iframe {
+                border-radius: 14px;
+            }
+            .main-video p {
+                font-size: 22px;
+                color: #22364d;
+            }
+            .side-videos {
+                margin-top: 12px;
+            }
+            .video-item iframe {
+                border-radius: 10px;
+            }
+            .video-item p {
+                font-size: 16px;
+                line-height: 1.6;
+                color: #22364d;
+            }
+            .footer {
+                width: auto;
+                margin: 0;
+                padding: 32px 5%;
+                border-top: none;
+                background-color: #22364d;
+            }
+            .footer p {
+                font-size: 15px;
+                font-weight: normal;
+                color: #e9eef4;
+            }
+            @media (max-width: 768px) {
+                .caption h1 {
+                    font-size: 26px;
+                }
+                .caption h1 small {
+                    font-size: 12px;
+                    letter-spacing: 2px;
+                }
+                .breaking-news .label {
+                    width: 90px;
+                    font-size: 16px;
+                }
+                nav a {
+                    flex: 0 0 auto;
+                    font-size: 16px;
+                    padding: 8px 6px;
+                    letter-spacing: 1px;
+                }
+                .focus {
+                    padding: 36px 5% 24px;
+                }
+                .summary, .Global {
+                    font-size: 28px;
+                }
+                .news-item, .news-item1 {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 18px;
+                }
+                .news-item img, .news-item1 img {
+                    width: 100%;
+                }
+                .news-item > div, .news-item1 > div {
+                    flex: none;
+                }
+                .headline {
+                    font-size: 22px;
+                }
+                .news2 {
+                    flex-direction: column;
+                    margin: 48px auto;
+                }
+                .left, .right {
+                    width: 100%;
+                }
+                .smallnews {
+                    gap: 14px;
+                }
+                .smallnews img {
+                    width: 125px;
+                }
+                .smallnews p {
+                    font-size: 17px;
+                }
+                .main-video iframe {
+                    height: auto;
+                    aspect-ratio: 16/9;
+                }
+                .main-video p {
+                    font-size: 18px;
+                }
+                .video-item {
+                    flex-basis: calc(50% - 20px);
+                }
+            }
+        
+            /* 熱門文章：點標題展開內文；小新聞直接附上說明 */
+            .right li { padding: 0; }
+            .right summary {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 13px 0;
+                cursor: pointer;
+                list-style: none;
+            }
+            .right summary::-webkit-details-marker { display: none; }
+            .right summary::after { content: "+"; color: #a85c40; }
+            .right details[open] summary::after { content: "−"; }
+            .right summary:hover, .right details[open] summary { color: #a85c40; }
+            .right details p { padding-bottom: 16px; font-size: 16px; line-height: 1.8; }
+            .smallnews { align-items: flex-start; }
+            .smallnews img { flex-shrink: 0; }
+            .smallnews .news-more { margin-top: 4px; font-size: 16px; font-weight: normal; line-height: 1.7; color: #4d5f73; }
+        </style>
+    </head>
+    <body>
+        <div class="caption">
+            <a href="../index.html">
+                <img class="logo" src="./images/logo3.svg" alt="回到作品首頁"></a>
+            <h1 class="caption-text"><small>Mind &amp; Body Daily</small>身心健康誌</h1>
+        </div>
+        <div class="breaking-news">
+            <div class="label">提醒！</div>
+            <div class="marquee">
+                <div>
+                    心情低落超過兩週，別自己撐著，找專業的人聊聊&emsp;
+                    安心專線 1925，24 小時都有人接聽&emsp;
+                    漏尿不是產後必經的事，可以找醫師或物理治療師評估&emsp;
+                </div>
+            </div>
+        </div>
+        <nav>
+            <a href="#" class="active">首頁</a>
+            <a href="#focus">睡眠</a>
+            <a href="#pelvic">骨盆</a>
+            <a href="#mind">放鬆</a>
+            <a href="#daily">生活</a>
+            <a href="#hot">熱門</a>
+            <a href="#video">影音</a>
+        </nav>
+        <div class="focus" id="focus">
+            <div class="summary">焦點提要</div>
+            <div class="date">本週主題 睡得好、動得對</div>
+        </div>
+        <div class="news1">
+            <div class="news-item">
+                <img src="./images/news1.jpg" alt="夜晚在床上睡覺的人">
+                <div>
+                    <div class="headline">躺了很久還是睡不著？先從睡前習慣開始調整</div>
+                    <p>固定起床時間、睡前少滑手機、下午之後少喝咖啡，都是可以先試的方法。如果失眠持續影響白天生活，建議找醫師評估。</p>
+                </div>
+            </div>
+            <div class="news-item1" id="pelvic">
+                <img src="./images/news2.jpg" style="object-position: 50% 65%" alt="躺在瑜珈墊上伸展">
+                <div>
+                    <div class="headline">骨盆底肌怎麼練？找對肌肉，比做很多下更重要</div>
+                    <p>骨盆底肌支撐膀胱、子宮和直腸。練習時像忍住排氣一樣輕輕收縮，再完全放鬆，不要憋氣。若會疼痛或不確定做得對不對，請先找物理治療師。</p>
+                </div>
+            </div>
+            <div class="news-item" id="mind">
+                <img src="./images/news3.jpg" style="object-position: 50% 38%" alt="在室內盤腿練習呼吸">
+                <div>
+                    <div class="headline">緊張的時候，試試慢慢吐氣</div>
+                    <p>找個舒服的姿勢，用鼻子吸氣，再用更長的時間慢慢吐氣，重複幾分鐘。如果覺得頭暈，就停下來恢復平常的呼吸。</p>
+                </div>
+            </div>
+        </div>
+        <div class="news2" id="daily">
+            <div class="left">
+                <div class="smallnews">
+                    <img src="./images/news4.jpg" style="object-position: 50% 30%" alt="在辦公桌前伸展">
+                    <div>
+                        <p class="news-text">久坐上班族 每小時起來動一動</p>
+                        <p class="news-more">站起來走幾分鐘、伸展肩頸，讓固定太久的肌肉休息一下。</p>
+                    </div>
+                </div>
+                <div class="smallnews">
+                    <img src="./images/news5.jpg" alt="一杯水與時鐘">
+                    <div>
+                        <p class="news-text">怕漏尿就不喝水？反而可能更不舒服</p>
+                        <p class="news-more">喝太少會讓尿液變濃，可能刺激膀胱，也容易便祕。有心臟或腎臟疾病的人，喝水量請先問醫師。</p>
+                    </div>
+                </div>
+                <div class="smallnews">
+                    <img src="./images/news6.jpg" style="object-position: 50% 30%" alt="媽媽抱著寶寶">
+                    <div>
+                        <p class="news-text">產後情緒起伏大 家人可以怎麼陪伴</p>
+                        <p class="news-more">先聽對方說，再一起分擔家務和夜間照顧。如果低落超過兩週，請陪同就醫。</p>
+                    </div>
+                </div>
+                <div class="smallnews">
+                    <img src="./images/news7.jpg" alt="朋友在咖啡廳聊天">
+                    <div>
+                        <p class="news-text">朋友心情不好時 先聽，不急著給建議</p>
+                        <p class="news-more">可以先問「你想聊聊嗎？」。如果對方提到想傷害自己，請陪在身邊，並撥打安心專線 1925。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="right" id="hot">
+                <h2>熱門文章</h2>
+                <ul>
+                    <li>
+                        <details name="hot">
+                            <summary>1. 睡前滑手機，為什麼越滑越清醒？</summary>
+                            <p>螢幕的光和一直更新的內容，都會讓大腦保持清醒。可以試著在睡前一小時，把手機放到伸手拿不到的地方。</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="hot">
+                            <summary>2. 凱格爾運動常見的三個錯誤</summary>
+                            <p>憋氣、用肚子或臀部出力、只收縮不放鬆。放鬆和收縮一樣重要，不確定做得對不對，請找物理治療師評估。</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="hot">
+                            <summary>3. 產後多久可以開始運動？先問過醫師</summary>
+                            <p>每個人恢復的速度不同，剖腹產或有併發症時通常需要更久。開始前先問醫師，再從散步這類輕度活動慢慢增加。</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="hot">
+                            <summary>4. 第一次看身心科，要準備什麼？</summary>
+                            <p>先寫下困擾持續多久、對睡眠和生活的影響、正在吃的藥，以及想問的問題。也可以請信任的人陪你去。</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="hot">
+                            <summary>5. 午睡睡多久，晚上比較不會睡不著？</summary>
+                            <p>一般建議 20 到 30 分鐘，並避免傍晚才睡。如果晚上本來就難入睡，可以試試先不午睡。</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="hot">
+                            <summary>6. 咳嗽、大笑就漏尿，該看哪一科？</summary>
+                            <p>可以看婦產科或泌尿科，也可以先問家醫科。就診前記錄幾天的喝水量和漏尿時機，會有幫助。</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="hot">
+                            <summary>7. 焦慮和擔心有什麼不一樣？</summary>
+                            <p>擔心通常有具體的事，事情過了就會緩和。如果難以控制、持續很久，或已經影響睡眠和工作，建議就醫評估。</p>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="hot">
+                            <summary>8. 照顧家人很累，也要記得照顧自己</summary>
+                            <p>每天留一點自己的時間，也請家人輪流分擔。想了解喘息服務，可以撥長照專線 1966。</p>
+                        </details>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="more-news">
+            <h2>想看更多衛教影片嗎？</h2>
+            <button class="recommend-button" type="button" onclick="document.getElementById('video').scrollIntoView({ behavior: 'smooth' })">為你推薦</button>
+        </div>
+        <section class="global-news" id="video">
+            <div class="Global">健康影音</div>
+            <div class="video-section">
+                <div class="main-video">
+                    <iframe src="https://www.youtube.com/embed/ymNoNSAw_Zo" title="YouTube video player" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <p>骨盆底肌肉訓練 淺談凱格爾運動</p>
+                </div>
+                <div class="side-videos">
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/-M_bOlzxdW4" title="YouTube video player" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <p>正確使用安眠藥</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/7VOD2cD4hpY" title="YouTube video player" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <p>產後憂鬱 溝通與紓解</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/PRppj8CTUBs" title="YouTube video player" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <p>6分鐘正念呼吸練習</p>
+                    </div>
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/SgPZ6RPQ7fc" title="YouTube video player" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <p>遠離失眠 穴位按壓</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="footer">
+            <p>本網站為前端練習作品，機構名稱、地址與內容皆為虛構，不提供實際醫療服務。<br>影片版權屬原頻道所有。文章僅供參考，身體不適請就醫。</p>
+        </div>
+    </body>
+</html>
