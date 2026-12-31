@@ -12,6 +12,7 @@
   <meta name="description" content="林靖軒的作品集：CareLink 長照交接系統、青禾家庭醫學科診所網站、三個醫療主題的網站版型、Google 股票資料分析。">
   <style>
     :root{ --bg:#fafafa; --card:#fff; --text:#222; --muted:#666; --brand:#2f6feb; --border:#eaeaea; --radius:12px; }
+    html{scroll-padding-top:68px}
     *{box-sizing:border-box}
     body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans",Helvetica,Arial;color:var(--text);background:var(--bg);line-height:1.6}
     a{color:var(--brand);text-decoration:none}
@@ -62,6 +63,10 @@
     .sites span{display:block;font-size:13px;color:var(--muted)}
     @media (min-width:720px){.sites{grid-template-columns:repeat(3,1fr)}}
 
+    .about{color:#444}
+    .about p{margin:0 0 12px}
+    .about p:last-child{margin-bottom:0}
+
     /* Footer */
     footer{padding:20px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </style>
@@ -87,7 +92,7 @@
           這裡放了四個作品：<br>
           <div class="p1">
             <strong>CareLink</strong> — 長照交接系統，含後端與資料庫<br>
-            <strong>青禾診所</strong> — 家庭醫學科診所網站<br>
+            <strong>青禾診所</strong> — 診所網站練習<br>
             <strong>Care Site</strong> — 課堂的 HTML／CSS 實作，三個醫療主題<br>
             <strong>Google Stock</strong> — 股票資料分析
           </div>
@@ -150,7 +155,7 @@
         您的瀏覽器不支援影片播放。
       </video>
       <h3>青禾家庭醫學科診所</h3>
-      <p class="muted">虛構家醫科診所的網站。病人可以先寫好看診單，進診間直接給醫師看；首頁會顯示今天誰看診、掛號到幾點。用<strong> HTML／CSS／JavaScript </strong>製作。<br>個人作品</p>
+      <p class="muted">網站練習，主題是虛構的家醫科診所。病人可以先寫好看診單，進診間直接給醫師看；首頁會顯示今天誰看診、掛號到幾點。用<strong> HTML／CSS／JavaScript </strong>製作。<br>個人作品</p>
       <div class="row">
         <a class="btn primary" href="./qinghe-clinic/index.html" target="_blank" rel="noopener">Live Demo</a>
         <a class="btn" href="https://github.com/lcxuan13/qinghe-clinic" target="_blank" rel="noopener">Source</a>
@@ -208,8 +213,20 @@
 
     <!-- About -->
     <section id="about">
-      <h2>About</h2>
-      <p class="muted">臺北商業大學資訊管理學系畢業，有護理師執照和 ITS 認證。在診所當過一年護理師，也在系統整合公司實習過三個月，想找專案執行、系統導入或資料分析的工作。</p>
+      <h2>關於我</h2>
+      <div class="card about">
+        <p>我是林靖軒，有護理師執照，畢業於臺北商業大學資訊管理學系，也考取 ITS 認證。</p>
+        <p>我在醫美診所當過一年護理師，負責術前術後說明，也是醫師、客戶和櫃台之間的溝通窗口。之後到系統整合公司實習三個月，協助 SQL Server 移轉到 MySQL 的資料盤點與核對，也測試內部系統、記錄異常。</p>
+        <p>畢業後，我到加拿大多倫多完成 12 週的英語課程。現在想找專案執行、系統導入、資訊助理或資料分析的工作。</p>
+      </div>
+
+      <h2 style="margin-top:28px">我想分享的故事：為什麼做長照</h2>
+      <div class="card about">
+        <p>長照是現在很多家庭都需要的。照顧長輩的人常常不只一個，家人、居服員、日照中心和醫師，每個人都只知道一部分。</p>
+        <p>在學校的專題裡，我們小組做了四場主要照顧者訪談。有人說用藥和回診紀錄對不上，看診時間又很趕；有人說長輩在日照中心的狀況，只能靠口頭轉述。</p>
+        <p>我在診所也負責過醫師、客戶和櫃台之間的溝通，知道把話交代清楚有多重要。所以專題之後，我自己做了 <strong>CareLink</strong>：家人平常記一次，就能整理成給醫師的回診摘要、給接手的人的交接單，以及給居服員的到班重點。</p>
+        <p>開發時我用了 AI，需求、試用和方向由我決定。我希望換誰照顧，都接得上。</p>
+      </div>
     </section>
 
     <!-- Contact -->
