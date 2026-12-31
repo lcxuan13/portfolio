@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
 
   <title>林靖軒 作品集</title>
-  <meta name="description" content="林靖軒的作品集：MediTrack、MediOrtho、Clinic Site、Google 股票資料分析。">
+  <meta name="description" content="林靖軒的作品集：CareLink 長照交接系統、青禾家庭醫學科診所網站、Google 股票資料分析。">
   <style>
     :root{ --bg:#fafafa; --card:#fff; --text:#222; --muted:#666; --brand:#2f6feb; --border:#eaeaea; --radius:12px; }
     *{box-sizing:border-box}
@@ -27,7 +27,7 @@
     .links a:hover{color:var(--brand)}
 
     /* Hero */
-    .hero{display:grid;gap:16px;grid-template-columns:1.2fr 1fr;padding:28px 0}
+    .hero{display:grid;gap:16px;padding:28px 0}
     .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
     h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}
     .muted{color:var(--muted)}
@@ -47,6 +47,12 @@
     .p h3{margin:0;font-size:16px}
     .eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase}
     .p1{}
+
+    /* 主打作品：整列寬，桌機左影片右文字 */
+    .feature{grid-column:1/-1}
+    .feature h4{margin:16px 0 4px;font-size:15px}
+    .feature ul{margin:0;padding-left:20px}
+    @media (min-width:720px){.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start} .feature h3,.feature h4{margin-top:0} .backend{grid-column:1/-1} .backend ul{columns:2;column-gap:36px} .backend li{break-inside:avoid}}
 
     /* Footer */
     footer{padding:20px 0;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -70,11 +76,10 @@
       <div class="card">
         <h2>護理背景，做醫療網站和資料分析</h2>
         <p class="muted">
-          這裡放了四個作品：<br>
+          這裡放了三個個人作品：<br>
           <div class="p1">
-            <strong>MediTrack</strong> — 醫療資料追蹤與統計系統<br>
-            <strong>MediOrtho</strong> — 骨科診所網站切版設計<br>
-            <strong>Clinic Site</strong> — 醫院/診所/藥局前端整合版型<br>
+            <strong>CareLink</strong> — 長照交接系統，含後端與資料庫<br>
+            <strong>青禾診所</strong> — 家庭醫學科診所網站<br>
             <strong>Google Stock</strong> — 股票資料分析
           </div>
         </p>
@@ -89,6 +94,7 @@
         <ul class="muted" style="margin-top:40px">
           <li>HTML / CSS</li>
           <li>Python（pandas、Matplotlib、Seaborn）</li>
+          <li>React、Node.js / Express、MySQL（CareLink）</li>
           <li>SQL 基礎查詢與資料核對</li>
           <li>系統功能測試與異常紀錄</li>
         </ul>
@@ -99,53 +105,46 @@
 <!-- Projects -->
 
   <section id="projects" class="grid">
-    <!-- Clinic Site -->
-    <article class="card">
+    <!-- CareLink -->
+    <article class="card feature">
       <video controls muted playsinline preload="metadata"
-            poster="./assets/clinic-cover.webp"
+            poster="./assets/carelink-cover.webp"
             style="width:100%;border-radius:12px;aspect-ratio:16/9">
-        <source src="./assets/clinic-walkthrough.mp4" type="video/mp4">
+        <source src="./assets/carelink-walkthrough.mp4" type="video/mp4">
         您的瀏覽器不支援影片播放。
       </video>
-      <h3>Clinic Site</h3>
-      <p class="muted">醫院、診所、藥局三種首頁，分別用<strong>單欄</strong>、<strong>雙欄</strong>與<strong>三欄</strong>排版。機構名稱都是虛構的。<br>共同製作：林靖軒、林姿佑</p>
-      <div class="row">
-        <a class="btn" href="./clinic_site/hospital.html" target="_blank" rel="noopener">醫院頁</a>
-        <a class="btn" href="./clinic_site/clinic.html" target="_blank" rel="noopener">診所頁</a>
-        <a class="btn" href="./clinic_site/med.html" target="_blank" rel="noopener">藥局頁</a>
+      <div>
+        <h3>CareLink 長照交接系統</h3>
+        <p class="muted">讓家人和居服員一起記錄長輩的用藥、回診、照護日誌與耗材，換人照顧也接得上。前端用<strong> React + TypeScript</strong>，後端用<strong> Node.js + Express + MySQL</strong>。<br>個人作品，開發過程使用 AI（Claude）</p>
+        <div class="row">
+          <a class="btn primary" href="./carelink/index.html" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+        <p class="muted" style="margin-bottom:0;font-size:13px">線上試用版只有前端畫面，資料皆為虛構，沒有連接後端。</p>
+      </div>
+      <div class="backend">
+        <h4>後端做了什麼</h4>
+        <ul class="muted">
+          <li><strong>避免重複給藥登記</strong>：兩位家人同時登記同一劑藥，只有一人會成功</li>
+          <li><strong>隔離不同家庭的資料</strong>：API 檢查權限，資料庫也會拒絕跨家庭的紀錄</li>
+          <li><strong>串接政府開放資料</strong>：每天同步 29 份長照機構資料，來源故障時保留舊資料</li>
+          <li><strong>自動測試</strong>：99 項後端測試、11 項主要流程的瀏覽器測試</li>
+        </ul>
       </div>
     </article>
 
-    <!-- Bone_LMD -->
+    <!-- 青禾診所 -->
     <article class="card">
       <video controls muted playsinline preload="metadata"
-            poster="./assets/bone-lmd-home.webp"
+            poster="./assets/qinghe-cover.webp"
             style="width:100%;border-radius:12px;aspect-ratio:16/9">
-        <source src="./assets/bone-lmd-home.mp4" type="video/mp4">
+        <source src="./assets/qinghe-walkthrough.mp4" type="video/mp4">
         您的瀏覽器不支援影片播放。
       </video>
-      <h3>MediOrtho</h3>
-      <p class="muted"> 虛構骨科診所的網站。用<strong> HTML／CSS </strong>切版，手機和平板也能看。<br>共同製作：林靖軒、林姿佑</p>
+      <h3>青禾家庭醫學科診所</h3>
+      <p class="muted">虛構家醫科診所的網站。病人可以先寫好看診單，進診間直接給醫師看；首頁會顯示今天誰看診、掛號到幾點。用<strong> HTML／CSS／JavaScript </strong>製作。<br>個人作品</p>
       <div class="row">
-        <a class="btn primary" href="./bone_LMD/index.html" target="_blank" rel="noopener">Live Demo</a>
-        <a class="btn" href="https://github.com/tzuyuu1015/Orthopedic-Clinic" target="_blank" rel="noopener">Source</a>
-      </div>
-    </article>
-    <!-- Meditrack -->
-    <article class="card">
-      <video controls muted playsinline preload="metadata"
-            poster="./assets/meditrack-hero.webp"
-            style="width:100%;border-radius:12px;aspect-ratio:16/9">
-        <source src="./assets/meditrack-hero.mp4" type="video/mp4">
-        您的瀏覽器不支援影片播放。
-      </video>
-      <h3>MediTrack</h3>
-      <p class="muted">
-        管理病患的血壓、血糖資料，可以看趨勢圖、查異常和未回診名單。用<strong> Flask + Chart.js </strong>製作。<br>共同製作：林靖軒、林姿佑
-      </p>
-      <div class="row">
-        <a class="btn primary" href="https://meditrack-44rr.onrender.com" target="_blank" rel="noopener">Live Demo</a>
-        <a class="btn" href="https://github.com/tzuyuu1015/Meditrack" target="_blank" rel="noopener">Source</a>
+        <a class="btn primary" href="https://lcxuan13.github.io/qinghe-clinic/" target="_blank" rel="noopener">Live Demo</a>
+        <a class="btn" href="https://github.com/lcxuan13/qinghe-clinic" target="_blank" rel="noopener">Source</a>
       </div>
     </article>
 
