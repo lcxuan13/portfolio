@@ -28,10 +28,10 @@
 | aesthetic/t6 | Kerim Eveyik | https://www.pexels.com/photo/16032298/ |
 | aesthetic/t7 | Anna Shvets | https://www.pexels.com/photo/5069611/ |
 | aesthetic/t8 | Lespa | https://www.pexels.com/photo/5042586/ |
-| wellness/cover | Mental Health America (MHA) | https://www.pexels.com/photo/5530726/ |
+| wellness/cover | Vlada Karpovich | https://www.pexels.com/photo/6802944/ |
 | wellness/news1 | cottonbro studio | https://www.pexels.com/photo/6940880/ |
 | wellness/news2 | Anna Shvets | https://www.pexels.com/photo/4587700/ |
-| wellness/news3 | Marx Ilagan | https://www.pexels.com/photo/616384/ |
+| wellness/news3 | Alena Darmel | https://www.pexels.com/photo/6643400/ |
 | wellness/news4 | RDNE Stock project | https://www.pexels.com/photo/7888730/ |
 | wellness/news5 | cottonbro studio | https://www.pexels.com/photo/7402626/ |
 | wellness/news6 | Ксения | https://www.pexels.com/photo/7781532/ |
