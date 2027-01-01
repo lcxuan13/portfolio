@@ -46,12 +46,6 @@
     @media (min-width:720px){.p{grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}}
 
     /* 播放前只放一個播放鈕，按了才出現控制列 */
-    .player{position:relative}
-    .play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
-    .play::before{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(29,34,43,.78)}
-    .play::after{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border:solid transparent;border-width:10px 0 10px 17px;border-left-color:#fff}
-    .play:hover::before{background:var(--brand)}
-    .play:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:10px}
 
     .plain{padding:36px 0;border-top:1px solid var(--border)}
     .plain p{margin:0 0 6px}
@@ -84,7 +78,7 @@
     <section id="projects">
     <article class="p" id="carelink">
       <div class="player">
-        <video controls muted playsinline preload="none" poster="./assets/carelink-cover.webp" aria-label="CareLink 操作影片">
+        <video controls playsinline preload="none" poster="./assets/carelink-cover.webp" aria-label="CareLink 操作影片">
           <source src="./assets/carelink-walkthrough-sm.mp4" type="video/mp4" media="(max-width: 700px)">
           <source src="./assets/carelink-walkthrough.mp4" type="video/mp4">
           您的瀏覽器不支援影片播放。
@@ -110,7 +104,7 @@
 
     <article class="p" id="qinghe">
       <div class="player">
-        <video controls muted playsinline preload="none" poster="./assets/qinghe-cover.webp" aria-label="青禾家庭醫學科診所 操作影片">
+        <video controls playsinline preload="none" poster="./assets/qinghe-cover.webp" aria-label="青禾家庭醫學科診所 操作影片">
           <source src="./assets/qinghe-walkthrough-sm.mp4" type="video/mp4" media="(max-width: 700px)">
           <source src="./assets/qinghe-walkthrough.mp4" type="video/mp4">
           您的瀏覽器不支援影片播放。
@@ -142,7 +136,7 @@
 
     <article class="p" id="care-site">
       <div class="player">
-        <video controls muted playsinline preload="none" poster="./assets/care-cover.webp" aria-label="Care Site 操作影片">
+        <video controls playsinline preload="none" poster="./assets/care-cover.webp" aria-label="Care Site 操作影片">
           <source src="./assets/care-walkthrough-sm.mp4" type="video/mp4" media="(max-width: 700px)">
           <source src="./assets/care-walkthrough.mp4" type="video/mp4">
           您的瀏覽器不支援影片播放。
@@ -178,22 +172,5 @@
     </footer>
   </main>
 
-  <script>
-    document.querySelectorAll('.player').forEach(function (box) {
-      var video = box.querySelector('video');
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'play';
-      button.setAttribute('aria-label', '播放' + video.getAttribute('aria-label'));
-      video.controls = false;
-      box.append(button);
-      button.addEventListener('click', function () {
-        button.remove();
-        video.controls = true;
-        video.focus();
-        video.play();
-      });
-    });
-  </script>
 </body>
 </html>
